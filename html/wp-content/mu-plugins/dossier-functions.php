@@ -307,6 +307,40 @@ add_filter( 'whitelist_options', 'dossier_save_extra_options' );
 function dossier_access_control() {
     $xtec_blog_public = get_option( 'xtec_blog_public' );
 
+    switch ($xtec_blog_public) {
+        case '1':
+            return ;
+            break;
+
+        case '2':
+            $current_user_id = get_current_user_id();
+
+            // Check for no user logged
+            if ( 0 == $current_user_id ) {
+                add_action( 'template_redirect', 'auth_redirect' ); // auth_redirect is a WordPress core function
+                add_action( 'login_form', 'dossier_redirect_login_message' );
+                return ;
+            }
+
+            $user_info = get_userdata( $current_user_id );
+            $is_xtec_address = ( substr( $user_info->data->user_email, -(strlen( '@xtec.cat' )) ) === '@xtec.cat' );
+            if ( !$is_xtec_address ) {
+                dossier_access_not_allowed();
+//                add_action( 'template_redirect', 'dossier_login_redirect' );
+//                add_action( 'login_form', 'dossier_redirect_login_message' );
+            }
+            break;
+
+        case '3':
+            break;
+    }
+}
+add_action( 'init', 'dossier_access_control' );
+//remove_action ( 'wp_login', 'dossier_access_control' );
+
+function dossier_login_redirect() {
+    $xtec_blog_public = get_option( 'xtec_blog_public' );
+
     $current_user_id = get_current_user_id();
 
     // Check for no user logged
@@ -323,11 +357,6 @@ function dossier_access_control() {
         add_action( 'template_redirect', 'dossier_login_redirect' );
         add_action( 'login_form', 'dossier_redirect_login_message' );
     }
-}
-add_action( 'wp_login', 'dossier_access_control' );
-
-function dossier_login_redirect() {
-    add_action( 'template_redirect', 'auth_redirect' ); // auth_redirect is a WordPress core function
 }
 
 function dossier_redirect_login_message() {
@@ -347,4 +376,9 @@ function dossier_redirect_login_message() {
     echo '<div style="margin: 5px 0 10px 0; padding: 5px; border: 2px solid #ffb900; color: #ffb900; font-weight: bold;">' . $message . '</div>';
 
     return ;
+}
+
+function dossier_access_not_allowed() {
+    _e( 'You are not allowed to access this site', 'dossier-functions');
+    exit ;
 }
