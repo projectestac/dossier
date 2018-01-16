@@ -26,13 +26,26 @@ add_action('plugins_loaded', 'xtec_widget_load_language_file');
 class users_data_widget extends WP_Widget {
 
 	// Widget Constructor
+// XTEC ************ MODIFICAT - Use of deprecated PHP4 style class constructor is not supported since PHP 7.
+// 2017.11.23 @nacho
+//************ ORIGINAL
+/*
 	function users_data_widget() {
-
+ */
+	function __construct() {
+//************ FI
 		$options = array(
 			'classname' => 'xtec_user_data_widget',
 		    'description' => __('Widget to add data users','xtec-widget-users-data')
 		);
+// XTEC ************ MODIFICAT - Use of deprecated PHP4 style class constructor is not supported since PHP 7.
+// 2018.01.16 @nacho
+//************ ORIGINAL
+/*
 		$this->__construct('users_data_widget', __('Users information','xtec-widget-users-data'), $options);
+*/
+        parent::__construct('users_data_widget', __('Users information','xtec-widget-users-data'), $options);
+//************ FI
 
 		add_action('admin_enqueue_scripts', array($this, 'upload_scripts'));
 	}
