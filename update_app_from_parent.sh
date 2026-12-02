@@ -92,11 +92,13 @@ copy_to_new wp-config.php
 copy_to_new db-config.php
 copy_to_new wp-config-dist.php
 #copy_to_new wp-signup.php
-#copy_to_new works.php
+copy_to_new works.php
 copy_to_new wp-content/mu-plugins/dossier-functions.php
 
 #Copy directories
 copy_to_new_dir wp-content/uploads
+copy_to_new_dir wp-content/mu-plugins/assets
+copy_to_new_dir wp-content/mu-plugins/i18n
 
 #Delete directories
 delete_new wp-content/plugins/eduhack
