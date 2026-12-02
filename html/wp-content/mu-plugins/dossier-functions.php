@@ -22,8 +22,159 @@ function remove_wp_logo( $wp_admin_bar ) {
 add_action( 'admin_bar_menu', 'remove_wp_logo', 999 );
 
 /**
- * Extra form content for signup blog form
- * @param $errors
+ * Customizes the sign-up of blogs through hooks, so that wp-signup.php remains the one of WordPress:
+ *  - The address of the blog is the username and the title is the name of the user.
+ *  - The terms of use must be accepted.
+ *  - The new blog is a copy of the template blog DOSSIER_MASTER_BLOG, made by the plugin XTEC Site Cloner.
+ *  - The privacy of Dossier (xtec_blog_public) and the visibility chosen by the user are kept in the new blog.
+ *
+ * The hooks are added only in wp-signup.php, which is the only page that fires before_signup_header.
+ *
+ * @author Toni Ginard
+ */
+function dossier_signup_init(): void {
+    add_filter( 'gettext', 'dossier_signup_gettext', 10, 3 );
+    add_filter( 'signup_another_blog_init', 'dossier_signup_another_blog_init' );
+    add_filter( 'wpmu_validate_blog_signup', 'dossier_validate_blog_signup', 20 );
+    add_filter( 'xtec_site_cloner_template', 'dossier_signup_template' );
+    // After XTEC Site Cloner (50), which gives the new blog the options and the visibility of the template
+    add_action( 'wp_initialize_site', 'dossier_signup_initialize_site', 60 );
+}
+add_action( 'before_signup_header', 'dossier_signup_init' );
+
+/**
+ * Whether the request is the submission of the form to create a blog.
+ *
+ * @return bool
+ */
+function dossier_is_blog_signup_submission(): bool {
+    return isset( $_POST['stage'] ) && ( 'gimmeanotherblog' === $_POST['stage'] );
+}
+
+/**
+ * Replaces the texts of wp-signup.php that don't fit Dossier.
+ *
+ * @param string $translation Translated text.
+ * @param string $text Text to translate.
+ * @param string $domain Text domain.
+ * @return string
+ */
+function dossier_signup_gettext( $translation, $text, $domain ) {
+    if ( 'default' !== $domain ) {
+        return $translation;
+    }
+
+    switch ( $text ) {
+        case 'Get <em>another</em> %s site in seconds':
+            return __( 'Get your PLE blog', 'dossier-functions' );
+        case 'Welcome back, %s. By filling out the form below, you can <strong>add another site to your account</strong>. There is no limit to the number of sites you can have, so create to your heart&#8217;s content, but write responsibly!':
+            return __( 'Welcome %s. By filling out the form below, you can create your PLE blog.', 'dossier-functions' );
+        case 'If you are not going to use a great site domain, leave it for a new user. Now have at it!':
+        case 'Registration has been disabled.': // dossier_one_blog_only() already explains why
+            return '';
+        case 'Privacy:': // Label of the visibility for the search engines. The privacy of Dossier is xtec_blog_public
+            return __( 'Visibility:', 'dossier-functions' );
+        case 'Create Site':
+            return __( 'Create Site', 'dossier-functions' );
+    }
+
+    return $translation;
+}
+
+/**
+ * Fills the form with the address and the title of the blog of the user. In the first load of the form, it also shows
+ * if the username can't be the address of a blog.
+ *
+ * @param array $signup_defaults Values of the form: blogname, blog_title and errors.
+ * @return array
+ */
+function dossier_signup_another_blog_init( $signup_defaults ) {
+    $user = wp_get_current_user();
+    $blog_title = trim( $user->user_firstname . ' ' . $user->user_lastname );
+
+    $signup_defaults['blogname'] = $user->user_login;
+    $signup_defaults['blog_title'] = ( '' !== $blog_title ) ? $blog_title : $user->display_name;
+
+    if ( ! dossier_is_blog_signup_submission() && ! $signup_defaults['errors']->has_errors() ) {
+        // The nonce is checked only when the form is submitted
+        $nonce_check = remove_filter( 'wpmu_validate_blog_signup', 'signup_nonce_check' );
+        $result = wpmu_validate_blog_signup( $signup_defaults['blogname'], $signup_defaults['blog_title'], $user );
+        if ( $nonce_check ) {
+            add_filter( 'wpmu_validate_blog_signup', 'signup_nonce_check' );
+        }
+        $signup_defaults['errors'] = $result['errors'];
+    }
+
+    return $signup_defaults;
+}
+
+/**
+ * Validates the form to create a blog: the address must be the username and the terms of use must be accepted.
+ *
+ * @param array $result Result of wpmu_validate_blog_signup().
+ * @return array
+ */
+function dossier_validate_blog_signup( $result ) {
+    if ( ! dossier_is_blog_signup_submission() ) {
+        return $result;
+    }
+
+    if ( strtolower( $result['blogname'] ) !== strtolower( wp_get_current_user()->user_login ) ) {
+        $result['errors']->add( 'blogname', __( 'The address of the blog must be your username.', 'dossier-functions' ) );
+    }
+
+    if ( ! isset( $_POST['terms_of_use'] ) || ( 'on' !== $_POST['terms_of_use'] ) ) {
+        $result['errors']->add( 'terms_of_use', __( 'You must accept the terms of use to create the blog', 'dossier-functions' ) );
+    }
+
+    // Without XTEC Site Cloner, the blog would be created empty instead of as a copy of the template
+    if ( defined( 'DOSSIER_MASTER_BLOG' ) && ! function_exists( 'xtec_site_cloner_copy' ) ) {
+        error_log( 'Dossier: the blog of the sign-up cannot be created because XTEC Site Cloner is not active' );
+        $result['errors']->add( 'blogname', __( 'The blog cannot be created right now. Please try again later.', 'dossier-functions' ) );
+    }
+
+    return $result;
+}
+
+/**
+ * The blogs created in the sign-up are a copy of the template blog.
+ *
+ * @param int $template_id ID of the template blog, or 0 if no template is copied.
+ * @return int
+ */
+function dossier_signup_template( $template_id ) {
+    if ( ( 0 === (int) $template_id ) && defined( 'DOSSIER_MASTER_BLOG' ) && dossier_is_blog_signup_submission() ) {
+        return (int) DOSSIER_MASTER_BLOG;
+    }
+
+    return $template_id;
+}
+
+/**
+ * Saves in the new blog the privacy and the visibility chosen in the form, and that the user accepted the terms of use.
+ *
+ * @param WP_Site $site The new blog.
+ */
+function dossier_signup_initialize_site( $site ) {
+    if ( ! dossier_is_blog_signup_submission() ) {
+        return;
+    }
+
+    update_user_meta( get_current_user_id(), 'terms_of_use', 'accepted' );
+
+    $xtec_blog_public = ( isset( $_POST['xtec_blog_public'] ) && in_array( $_POST['xtec_blog_public'], array( '1', '2', '3' ), true ) )
+        ? $_POST['xtec_blog_public']
+        : '1';
+    update_blog_option( $site->id, 'xtec_blog_public', $xtec_blog_public );
+
+    // XTEC Site Cloner gives the new blog the visibility of the template
+    wp_update_site( $site->id, array( 'public' => ( isset( $_POST['blog_public'] ) && ( '0' === $_POST['blog_public'] ) ) ? 0 : 1 ) );
+}
+
+/**
+ * Extra form content for signup blog form: the terms of use, which must be accepted
+ *
+ * @param WP_Error $errors
  *
  * @author Sara Arjona
  * @author Xavier Nieto
@@ -35,11 +186,17 @@ function dossier_signup_blogform ( $errors ) {
     wp_register_script( 'dossier-js', content_url().'/mu-plugins/assets/javascript/dossier-js.js', array('jquery'), '1.1', true );
     wp_enqueue_script( 'dossier-js' );
 
+    $error = is_wp_error( $errors ) ? $errors->get_error_message( 'terms_of_use' ) : '';
+    $checked = isset( $_POST['terms_of_use'] ) && ( 'on' === $_POST['terms_of_use'] );
+
 	// Show the option to accept the terms of use
     ?>
     <p>
+        <?php if ( $error ) : ?>
+            <p class="error" id="wp-signup-terms-of-use-error"><?php echo esc_html( $error ); ?></p>
+        <?php endif; ?>
         <label for="terms_of_use">
-            <input type="checkbox" name="terms_of_use" id="terms_of_use" class="input" />
+            <input type="checkbox" name="terms_of_use" id="terms_of_use" class="input" <?php checked( $checked ); ?> />
             <a id="text-terms-of-use" href="#terms-of-use"><?php _e( 'I accept the terms of use', 'dossier-functions' ); ?></a>
         </label>
         <div id="conditions-terms-of-use">
@@ -49,169 +206,6 @@ function dossier_signup_blogform ( $errors ) {
     <?php
 }
 add_action('signup_blogform', 'dossier_signup_blogform');
-
-/**
- * Custom function to replace signup_another_blog() in wp-signup.php
- *
- * @author Toni Ginard
- */
-function dossier_signup_another_blog( $blogname = '', $blog_title = '', $errors = '' ) {
-    $current_user = wp_get_current_user();
-
-    if ( ! is_wp_error($errors) ) {
-        $errors = new WP_Error();
-    }
-
-    echo '<h2>' . __( 'Get your PLE blog', 'dossier-functions' ) . '</h2>';
-
-    if ( $errors->get_error_code() == 'terms_of_use' ) {
-        echo '<p style="color: red;">' . __( 'You must accept the terms of use to create the blog', 'dossier-functions' ) . '</p>';
-    } else {
-        printf( __( 'Welcome %s. By filling out the form below, you can create your PLE blog.', 'dossier-functions' ), $current_user->display_name);
-    }
-
-    // Fill default information (URL is the username and title is the first name and last name)
-    $blog_title = (isset($current_user->user_firstname)?$current_user->user_firstname:'') . ' '. (isset($current_user->user_lastname)?$current_user->user_lastname:'');
-
-    if ( empty($blog_title) ) $blog_title = $current_user->display_name;
-    $signup_defaults['blogname'] = $current_user->user_login;
-    $signup_defaults['blog_title'] = $blog_title;
-
-    // Avoid error (because in this point, for dossier, blog is not created from a form)
-    remove_filter( 'wpmu_validate_blog_signup', 'signup_nonce_check' );
-
-    // Check if the user has created their blog
-    $filtered_results = wpmu_validate_blog_signup( $signup_defaults['blogname'], $signup_defaults['blog_title'], $current_user );
-
-    $blogname = $filtered_results['blogname'];
-    $blog_title = $filtered_results['blog_title'];
-    $errors = $filtered_results['errors'];
-    ?>
-
-    <form id="setupform" method="post" action="wp-signup.php">
-        <input type="hidden" name="stage" value="gimmeanotherblog" />
-        <?php do_action( 'signup_hidden_fields', 'create-another-site' ); // Required for nonce check ?>
-        <?php show_blog_form($blogname, $blog_title, $errors); ?>
-        <p class="submit"><input type="submit" name="submit" class="submit" value="<?php esc_attr_e( 'Create Site' ) ?>" /></p>
-    </form>
-    <?php
-}
-
-/**
- * Custom function to replace validate_another_blog_signup() in wp-signup.php
- *
- * @author Toni Ginard
- * @author Sara Arjona
- */
-function dossier_validate_another_blog_signup() {
-    global $wpdb, $blogname, $blog_title, $errors, $domain, $path;
-
-    if ( ! is_user_logged_in() ) {
-        die();
-    } else {
-        $user = wp_get_current_user();
-    }
-
-    $terms = ( isset( $_POST['terms_of_use'] ) && ( $_POST['terms_of_use'] == 'on' )) ? true : false;
-
-    if ( false === $terms ) {
-        $terms_error = new WP_Error( 'terms_of_use', __( 'You must accept the terms of use', 'dossier-functions' ));
-        dossier_signup_another_blog($blogname, $blog_title, $terms_error);
-        return false;
-    } else {
-        update_user_meta( $user->ID, 'terms_of_use', 'accepted' );
-    }
-
-    $result = validate_blog_form();
-
-    $errors = $result['errors'];
-    if ( $errors->get_error_code() ) {
-        dossier_signup_another_blog($blogname, $blog_title, $errors);
-        return false;
-    }
-
-    $blog_title = $user->data->display_name;
-    $blogname = $user->data->user_login;
-    $path = PATH_CURRENT_SITE . $user->data->user_login . '/';
-    $public = ( '1' == $_POST['blog_public'] ) ? true : false;
-
-    $meta_defaults = array(
-        'lang_id' => 1,
-        'public'  => $public
-    );
-
-    // Handle the language setting for the new site.
-    if ( ! empty( $_POST['WPLANG'] ) ) {
-        $languages = signup_get_available_languages();
-        if ( in_array( $_POST['WPLANG'], $languages ) ) {
-            $language = wp_unslash( sanitize_text_field( $_POST['WPLANG'] ) );
-            if ( $language ) {
-                $blog_meta_defaults['WPLANG'] = $language;
-            }
-        }
-    }
-
-    /**
-     * Filter the new default site meta variables.
-     *
-     * @since 3.0.0
-     *
-     * @param array $meta {
-     *     An array of default site meta variables.
-     *
-     *     @type int $lang_id     The language ID.
-     *     @type int $blog_public Whether search engines should be discouraged from indexing the site. 1 for true, 0 for false.
-     * }
-     */
-    $meta = apply_filters( 'add_signup_meta', $meta_defaults );
-
-    if ( defined( 'DOSSIER_MASTER_BLOG' ) ) {
-        require_once MUCD_COMPLETE_PATH . '/lib/duplicate.php';
-
-        // Form Data
-        $data = array(
-            'from_site_id'  => DOSSIER_MASTER_BLOG,  // The ID of the master blog to duplicate
-            'domain'        => $domain,
-            'newdomain'     => $domain,
-            'path'          => $path,
-            'title'         => $blog_title,
-            'email'         => $user->data->user_email,
-            'copy_files'    => 'yes',
-            'keep_users'    => 'no',
-            'public'        => $public,
-            'log'           => 'no',
-            'log-path'      => '',
-            'advanced'      => 'hide-advanced-options',
-            'network_id'    => $wpdb->siteid
-        );
-
-        // Duplicate blog
-        $form_message = MUCD_Duplicate::duplicate_site($data);
-
-        // Check if there were errors during creation
-        if ( isset($form_message['error']) ) {
-            new WP_Error('signup_duplication', $form_message['error'], $form_message['error']);
-            return false;
-        }
-
-        $blog_id = isset( $form_message['site_id'] ) ? $form_message['site_id'] : 0;
-
-        // Save value of xtec_blog_public chosen by the user to wp_options
-        switch_to_blog( $blog_id );
-        update_option( 'xtec_blog_public', $_POST['xtec_blog_public'] );
-        restore_current_blog();
-
-    } else {
-        $blog_id = wpmu_create_blog( $domain, $path, $blog_title, $user->ID, $meta, $wpdb->siteid );
-
-        if ( is_wp_error( $blog_id ) ) {
-            return false;
-        }
-    }
-
-    confirm_another_blog_signup( $domain, $path, $blog_title, $user->data->user_login, $user->data->user_email, $meta, $blog_id );
-    die();
-}
 
 /**
  * Block access to blog creation if the user already have their allowed blog
@@ -313,7 +307,7 @@ class dossier_add_settings_field {
         <p>
             <?php
                 if ( !is_admin() ) {
-                    echo '<label>' . __( 'Privacy:' ) . '</label>';
+                    echo '<label>' . __( 'Privacy:', 'dossier-functions' ) . '</label>';
                 }
             ?>
             <label class="checkbox" for="blog-private-1">

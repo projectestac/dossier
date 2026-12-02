@@ -1,0 +1,133 @@
+# Copyright (C) 2026 Àrea TAC - Departament d'Ensenyament de Catalunya
+# This file is distributed under the same license as the DossierFunctions plugin.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-02T18:04:57+01:00\n"
+"Project-Id-Version: DossierFunctions 1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/projectestac/dossier/issues\n"
+"X-Domain: dossier-functions\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#: dossier-functions.php:69
+msgid "Get your PLE blog"
+msgstr ""
+
+#: dossier-functions.php:71
+#, php-format
+msgid ""
+"Welcome %s. By filling out the form below, you can create your PLE blog."
+msgstr ""
+
+#: dossier-functions.php:76
+msgid "Visibility:"
+msgstr ""
+
+#: dossier-functions.php:78
+msgid "Create Site"
+msgstr ""
+
+#: dossier-functions.php:123
+msgid "The address of the blog must be your username."
+msgstr ""
+
+#: dossier-functions.php:127
+msgid "You must accept the terms of use to create the blog"
+msgstr ""
+
+#: dossier-functions.php:133
+msgid "The blog cannot be created right now. Please try again later."
+msgstr ""
+
+#: dossier-functions.php:200
+msgid "I accept the terms of use"
+msgstr ""
+
+#: dossier-functions.php:230
+msgid "You already have your personal blog"
+msgstr ""
+
+#: dossier-functions.php:249 dossier-functions.php:252
+msgid "Terms of use"
+msgstr ""
+
+#: dossier-functions.php:258
+msgid "Allowed HTML:"
+msgstr ""
+
+#: dossier-functions.php:295
+msgid "Privacy"
+msgstr ""
+
+#: dossier-functions.php:310
+msgid "Privacy:"
+msgstr ""
+
+#: dossier-functions.php:315
+msgid "Visible to everybody (public)"
+msgstr ""
+
+#: dossier-functions.php:320
+msgid "Visible only to XTEC users (restricted)"
+msgstr ""
+
+#: dossier-functions.php:325
+msgid "Visible only to the owner (private)"
+msgstr ""
+
+#: dossier-functions.php:376
+#, php-format
+msgid ""
+"This site is only available to XTEC users. Please go to <a "
+"href=\"%1$s\">main site</a> to log in again."
+msgstr ""
+
+#: dossier-functions.php:385
+#, php-format
+msgid ""
+"You are logged as %1$s, but this site is only available to its owner (%2$s). "
+"Go to <a href=\"%3$s\">main site</a>."
+msgstr ""
+
+#: dossier-functions.php:405
+msgid ""
+"Access to this site is restricted to XTEC users. Please log in using an XTEC "
+"account to continue."
+msgstr ""
+
+#: dossier-functions.php:408
+msgid ""
+"Access to this site is restricted to the site owner. Please log in using "
+"your XTEC account if you are the owner."
+msgstr ""
+
+#: dossier-functions.php:425 dossier-functions.php:513
+#: dossier-functions.php:534 dossier-functions.php:566
+msgid "Validator"
+msgstr ""
+
+#: dossier-functions.php:572
+msgid "Grant this user validator capabilities"
+msgstr ""
+
+#: dossier-functions.php:606 dossier-functions.php:626
+#: dossier-functions.php:665
+msgid "Latest created blogs"
+msgstr ""
+
+#: dossier-functions.php:608
+msgid "Latest blogs"
+msgstr ""
+
+#: dossier-functions.php:670
+msgid "Widget title:"
+msgstr ""
+
+#: dossier-functions.php:674
+msgid "Maximum number of blogs:"
+msgstr ""
