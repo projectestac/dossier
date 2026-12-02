@@ -1,85 +1,117 @@
+# Catalan translation of XTEC Mail.
+# Copyright 2026 Departament d'Educació i Formació Professional
+# This file is distributed under the same license as the XTEC Mail plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: xtec-mail\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2014-06-06 16:28+0100\n"
-"PO-Revision-Date: 2015-12-23 16:14+0100\n"
-"Last-Translator: Toni Ginard <toni.ginard@gmail.com>\n"
-"Language-Team: Àgora <agora@xtec.cat>\n"
-"Language: ca_ES\n"
+"Project-Id-Version: XTEC Mail\n"
+"Language: ca\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Poedit-KeywordsList: __;_e;__ngettext:1,2;_n:1,2;__ngettext_noop:1,2;"
-"_n_noop:1,2;_c,_nc:4c,1,2;_x:1,2c;_nx:4c,1,2;_nx_noop:4c,1,2;_ex:1,2c;"
-"esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
-"X-Poedit-Basepath: ..\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Poedit-SourceCharset: utf-8\n"
-"X-Generator: Poedit 1.5.4\n"
-"X-Poedit-SearchPath-0: .\n"
+"X-Domain: xtec-mail\n"
 
-#: xtec-mail.php:31 xtec-mail.php:36
+msgid "XTEC Mail"
+msgstr "XTEC Mail"
+
+msgid "Sends the mails of WordPress through the service EnviaCorreu of the Departament d'Educació."
+msgstr "Envia els correus del WordPress a través del servei EnviaCorreu del Departament d'Educació."
+
+msgid "Toni Ginard"
+msgstr "Toni Ginard"
+
 msgid "Mail"
 msgstr "Correu"
 
-#: xtec-mail.php:49 xtec-mail.php:98
-msgid "XTEC Mail"
-msgstr "Correu XTEC"
+msgid "Service EnviaCorreu"
+msgstr "Servei EnviaCorreu"
 
-#: xtec-mail.php:52
-msgid "XTEC Mail is active"
-msgstr "El correu XTEC està activat"
+#, php-format
+msgid "The mails are sent through the environment %1$s as the application %2$s."
+msgstr "Els correus s'envien a través de l'entorn %1$s com a l'aplicació %2$s."
 
-#: xtec-mail.php:86
-msgid "Options saved."
-msgstr "S'han desat els canvis"
+#, php-format
+msgid "The service is not configured, so WordPress sends the mails itself. To use it, set the constants %1$s (INT, PRE or PRO) and %2$s in %3$s. PHP needs the extension SOAP."
+msgstr "El servei no està configurat, de manera que el WordPress envia els correus directament. Per utilitzar-lo, definiu les constants %1$s (INT, PRE o PRO) i %2$s al fitxer %3$s. El PHP necessita l'extensió SOAP."
 
-#: xtec-mail.php:102
-msgid "idApp"
-msgstr "ID de l'aplicació"
-
-#: xtec-mail.php:108
-msgid "replyto"
-msgstr "Respon a"
-
-#: xtec-mail.php:114
-msgid "Environment"
-msgstr "Entorn"
-
-#: xtec-mail.php:118
-msgid "Set in config"
-msgstr "Definit als fitxers de configuració"
-
-#: xtec-mail.php:123
 msgid "Sender"
 msgstr "Remitent"
 
-#: xtec-mail.php:129
-msgid "Mail Log"
-msgstr "Registre de correu"
+msgid "Reply to"
+msgstr "Adreça de resposta"
 
-#: xtec-mail.php:133
-msgid "Enable the log for the mail system"
-msgstr "Activa el registre de correu"
+msgid "Address to reply to the mails that do not set one."
+msgstr "Adreça on es responen els correus que no n'indiquen cap."
 
-#: xtec-mail.php:138
-msgid "Mail Debug"
-msgstr "Depuració del correu"
+msgid "Log"
+msgstr "Registre"
 
-#: xtec-mail.php:142
-msgid "Enable the debug mode for log of the mail system"
+msgid "Write all the mails sent through the service in a file"
+msgstr "Desa en un fitxer tots els correus enviats a través del servei"
+
+msgid "File"
+msgstr "Fitxer"
+
+msgid "The file must be outside the folder of WordPress. The log keeps the whole content of the mails, including the links to reset the passwords, so enable it only while needed. When it is disabled, only the errors are written in the log of PHP."
+msgstr "El fitxer ha de ser fora de la carpeta del WordPress. El registre desa el contingut complet dels correus, inclosos els enllaços per restablir les contrasenyes, així que activeu-lo només mentre calgui. Quan està desactivat, només s'escriuen els errors al registre del PHP."
+
+msgid "Check of the sending of mails"
+msgstr "Comprovació de l'enviament de correu"
+
+msgid "Send a test mail"
+msgstr "Envia un correu de prova"
+
+msgid "Address"
+msgstr "Adreça"
+
+msgid "Address where the test mail is sent, with the saved settings."
+msgstr "Adreça on s'envia el correu de prova, amb la configuració desada."
+
+msgid "The address of the test mail is not valid."
+msgstr "L'adreça del correu de prova no és vàlida."
+
+msgid "The log has not been enabled."
+msgstr "No s'ha activat el registre."
+
+msgid "Test mail"
+msgstr "Correu de prova"
+
+#, php-format
+msgid ""
+"This mail has been sent from the settings of %1$s to check that the mails are sent.\n"
+"\n"
+"Environment of the service EnviaCorreu: %2$s"
 msgstr ""
-"Activa el mode de depuració (requereix que el registre estigui activat)"
+"Aquest correu s'ha enviat des de la configuració de %1$s per comprovar que els correus s'envien.\n"
+"\n"
+"Entorn del servei EnviaCorreu: %2$s"
 
-#: xtec-mail.php:147
-msgid "Log Path"
-msgstr "Ubicació del registre"
+msgid "none"
+msgstr "cap"
 
-#: xtec-mail.php:151
-msgid "Absolute path to log file"
-msgstr "Ruta absoluta al fitxer de registre (inclou el nom del fitxer)"
+#, php-format
+msgid "The test mail has been sent to %s."
+msgstr "S'ha enviat el correu de prova a %s."
 
-#: xtec-mail.php:158
-msgid "Save"
-msgstr "Desa"
+#, php-format
+msgid "The test mail has not been sent to %1$s: %2$s"
+msgstr "No s'ha enviat el correu de prova a %1$s: %2$s"
+
+#, php-format
+msgid "The mail has not been sent through EnviaCorreu: %s"
+msgstr "No s'ha enviat el correu a través d'EnviaCorreu: %s"
+
+msgid "The file of the log must have an absolute path."
+msgstr "El fitxer del registre ha de tenir una ruta absoluta."
+
+msgid "The file of the log must have the extension .log or .txt."
+msgstr "El fitxer del registre ha de tenir l'extensió .log o .txt."
+
+msgid "The folder of the file of the log does not exist."
+msgstr "La carpeta del fitxer del registre no existeix."
+
+msgid "The file of the log must be outside the folder of WordPress."
+msgstr "El fitxer del registre ha de ser fora de la carpeta del WordPress."
+
+msgid "The web server cannot write the file of the log."
+msgstr "El servidor web no pot escriure al fitxer del registre."

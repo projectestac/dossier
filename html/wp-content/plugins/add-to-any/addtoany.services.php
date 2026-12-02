@@ -5,32 +5,37 @@ $A2A_SHARE_SAVE_services = array(
 	"facebook" => array(
 		"name" => "Facebook",
 		"icon" => "facebook",
-		"color" => "3B5998",
+		"color" => "0866FF",
 	),
-	"twitter" => array(
-		"name" => "Twitter",
-		"icon" => "twitter",
-		"color" => "55ACEE",
+	"mastodon" => array(
+		"name" => "Mastodon",
+		"icon" => "mastodon",
+		"color" => "6364FF",
 	),
-	"google_plus" => array(
-		"name" => "Google+",
-		"icon" => "google_plus",
-		"color" => "DD4B39",
+	"bluesky" => array(
+		"name" => "Bluesky",
+		"icon" => "bluesky",
+		"color" => "1285fe",
 	),
 	"pinterest" => array(
 		"name" => "Pinterest",
 		"icon" => "pinterest",
-		"color" => "BD081C",
+		"color" => "e60023",
+	),
+	"whatsapp" => array(
+		"name" => "WhatsApp",
+		"icon" => "whatsapp",
+		"color" => "12AF0A",
 	),
 	"email" => array(
 		"name" => "Email",
 		"icon" => "email",
-		"color" => "0166FF",
+		"color" => "888990",
 	),
 	"tumblr" => array(
 		"name" => "Tumblr",
 		"icon" => "tumblr",
-		"color" => "35465C",
+		"color" => "001935",
 	),
 	"reddit" => array(
 		"name" => "Reddit",
@@ -42,16 +47,6 @@ $A2A_SHARE_SAVE_services = array(
 		"icon" => "linkedin",
 		"color" => "007BB5",
 	),
-	"whatsapp" => array(
-		"name" => "WhatsApp",
-		"icon" => "whatsapp",
-		"color" => "12AF0A",
-	),
-	"aim" => array(
-		"name" => "AIM",
-		"icon" => "aim",
-		"color" => "00C2FF",
-	),
 	"amazon_wish_list" => array(
 		"name" => "Amazon Wish List",
 		"icon" => "amazon",
@@ -60,17 +55,7 @@ $A2A_SHARE_SAVE_services = array(
 	"aol_mail" => array(
 		"name" => "AOL Mail",
 		"icon" => "aol",
-		"color" => "2A2A2A",
-	),
-	"app_net" => array(
-		"name" => "App.net",
-		"icon" => "app_net",
-		"color" => "5D5D5D",
-	),
-	"baidu" => array(
-		"name" => "Baidu",
-		"icon" => "baidu",
-		"color" => "2319DC",
+		"color" => "1A1A1A",
 	),
 	"balatarin" => array(
 		"name" => "Balatarin",
@@ -80,20 +65,10 @@ $A2A_SHARE_SAVE_services = array(
 	"bibsonomy" => array(
 		"name" => "BibSonomy",
 		"icon" => "bibsonomy",
-		"color" => "2A2A2A",
+		"color" => "1A1A1A",
 	),
-	"bitty_browser" => array(
-		"name" => "Bitty Browser",
-		"icon" => "bitty",
-		"color" => "999",
-	),
-	"blinklist" => array(
-		"name" => "Blinklist",
-		"icon" => "blinklist",
-		"color" => "3D3C3B",
-	),
-	"blogger_post" => array(
-		"name" => "Blogger Post",
+	"blogger" => array(
+		"name" => "Blogger",
 		"icon" => "blogger",
 		"color" => "FDA352",
 	),
@@ -112,40 +87,15 @@ $A2A_SHARE_SAVE_services = array(
 		"icon" => "box",
 		"color" => "1A74B0",
 	),
-	"buddymarks" => array(
-		"name" => "BuddyMarks",
-		"icon" => "buddymarks",
-		"color" => "96C044",
-	),
 	"buffer" => array(
 		"name" => "Buffer",
 		"icon" => "buffer",
-		"color" => "2A2A2A",
-	),
-	"care2_news" => array(
-		"name" => "Care2 News",
-		"icon" => "care2",
-		"color" => "6EB43F",
-	),
-	"citeulike" => array(
-		"name" => "CiteULike",
-		"icon" => "citeulike",
-		"color" => "2781CD",
+		"color" => "1A1A1A",
 	),
 	"copy_link" => array(
 		"name" => "Copy Link",
 		"icon" => "link",
-		"color" => "0166FF",
-	),
-	"delicious" => array(
-		"name" => "Delicious",
-		"icon" => "delicious",
-		"color" => "39F",
-	),
-	"design_float" => array(
-		"name" => "Design Float",
-		"icon" => "designfloat",
-		"color" => "8AC8FF",
+		"color" => "888990",
 	),
 	"diary_ru" => array(
 		"name" => "Diary.Ru",
@@ -160,12 +110,7 @@ $A2A_SHARE_SAVE_services = array(
 	"digg" => array(
 		"name" => "Digg",
 		"icon" => "digg",
-		"color" => "2A2A2A",
-	),
-	"dihitt" => array(
-		"name" => "diHITT",
-		"icon" => "dihitt",
-		"color" => "FF6300",
+		"color" => "1A1A1A",
 	),
 	"diigo" => array(
 		"name" => "Diigo",
@@ -182,20 +127,10 @@ $A2A_SHARE_SAVE_services = array(
 		"icon" => "draugiem",
 		"color" => "F60",
 	),
-	"dzone" => array(
-		"name" => "DZone",
-		"icon" => "dzone",
-		"color" => "82C251",
-	),
 	"evernote" => array(
 		"name" => "Evernote",
 		"icon" => "evernote",
-		"color" => "8BE056",
-	),
-	"facebook_messenger" => array(
-		"name" => "Facebook Messenger",
-		"icon" => "facebook_messenger",
-		"color" => "0084FF",
+		"color" => "00A82D",
 	),
 	"fark" => array(
 		"name" => "Fark",
@@ -212,20 +147,20 @@ $A2A_SHARE_SAVE_services = array(
 		"icon" => "folkd",
 		"color" => "0F70B2",
 	),
-	"google_bookmarks" => array(
-		"name" => "Google Bookmarks",
-		"icon" => "google",
-		"color" => "4285F4",
+	"google_gmail" => array(
+		"name" => "Gmail",
+		"icon" => "gmail",
+		"color" => "EA4335",
 	),
 	"google_classroom" => array(
 		"name" => "Google Classroom",
 		"icon" => "google_classroom",
 		"color" => "FFC112",
 	),
-	"google_gmail" => array(
-		"name" => "Google Gmail",
-		"icon" => "gmail",
-		"color" => "DD5347",
+	"google_translate" => array(
+		"name" => "Google Translate",
+		"icon" => "google_translate",
+		"color" => "528ff5",
 	),
 	"hacker_news" => array(
 		"name" => "Hacker News",
@@ -237,35 +172,25 @@ $A2A_SHARE_SAVE_services = array(
 		"icon" => "hatena",
 		"color" => "00A6DB",
 	),
+	"houzz" => array(
+		"name" => "Houzz",
+		"icon" => "houzz",
+		"color" => "7AC143",
+	),
 	"instapaper" => array(
 		"name" => "Instapaper",
 		"icon" => "instapaper",
-		"color" => "2A2A2A",
-	),
-	"jamespot" => array(
-		"name" => "Jamespot",
-		"icon" => "jamespot",
-		"color" => "FF9E2C",
+		"color" => "1A1A1A",
 	),
 	"kakao" => array(
 		"name" => "Kakao",
 		"icon" => "kakao",
 		"color" => "FCB700",
 	),
-	"kik" => array(
-		"name" => "Kik",
-		"icon" => "kik",
-		"color" => "2A2A2A",
-	),
-	"kindle_it" => array(
-		"name" => "Kindle It",
-		"icon" => "kindle",
-		"color" => "2A2A2A",
-	),
 	"known" => array(
 		"name" => "Known",
 		"icon" => "known",
-		"color" => "2A2A2A",
+		"color" => "1A1A1A",
 	),
 	"line" => array(
 		"name" => "Line",
@@ -292,6 +217,31 @@ $A2A_SHARE_SAVE_services = array(
 		"icon" => "meneame",
 		"color" => "FF7D12",
 	),
+	"sms" => array(
+		"name" => "Message",
+		"icon" => "sms",
+		"color" => "6CBE45",
+	),
+	"facebook_messenger" => array(
+		"name" => "Messenger",
+		"icon" => "facebook_messenger",
+		"color" => "0084FF",
+	),
+	"mewe" => array(
+		"name" => "MeWe",
+		"icon" => "mewe",
+		"color" => "007DA1",
+	),
+	"micro_blog" => array(
+		"name" => "Micro.blog",
+		"icon" => "micro_blog",
+		"color" => "FF8800",
+	),
+	"mix" => array(
+		"name" => "Mix",
+		"icon" => "mix",
+		"color" => "ff8226",
+	),
 	"mixi" => array(
 		"name" => "Mixi",
 		"icon" => "mixi",
@@ -300,42 +250,22 @@ $A2A_SHARE_SAVE_services = array(
 	"myspace" => array(
 		"name" => "MySpace",
 		"icon" => "myspace",
-		"color" => "2A2A2A",
-	),
-	"netlog" => array(
-		"name" => "Netlog",
-		"icon" => "netlog",
-		"color" => "2A2A2A",
-	),
-	"netvouz" => array(
-		"name" => "Netvouz",
-		"icon" => "netvouz",
-		"color" => "6C3",
-	),
-	"newsvine" => array(
-		"name" => "NewsVine",
-		"icon" => "newsvine",
-		"color" => "055D00",
-	),
-	"nujij" => array(
-		"name" => "NUjij",
-		"icon" => "nujij",
-		"color" => "D40000",
+		"color" => "1A1A1A",
 	),
 	"odnoklassniki" => array(
 		"name" => "Odnoklassniki",
 		"icon" => "odnoklassniki",
 		"color" => "F2720C",
 	),
-	"oknotizie" => array(
-		"name" => "Oknotizie",
-		"icon" => "oknotizie",
-		"color" => "88D32D",
-	),
 	"outlook_com" => array(
 		"name" => "Outlook.com",
 		"icon" => "outlook_com",
 		"color" => "0072C6",
+	),
+	"papaly" => array(
+		"name" => "Papaly",
+		"icon" => "papaly",
+		"color" => "3AC0F6",
 	),
 	"pinboard" => array(
 		"name" => "Pinboard",
@@ -352,50 +282,45 @@ $A2A_SHARE_SAVE_services = array(
 		"icon" => "pocket",
 		"color" => "EE4056",
 	),
-	"polyvore" => array(
-		"name" => "Polyvore",
-		"icon" => "polyvore",
-		"color" => "2A2A2A",
-	),
 	"print" => array(
 		"name" => "Print",
 		"icon" => "print",
-		"color" => "0166FF",
+		"color" => "888990",
 	),
 	"printfriendly" => array(
 		"name" => "PrintFriendly",
 		"icon" => "printfriendly",
 		"color" => "6D9F00",
 	),
-	"protopage_bookmarks" => array(
-		"name" => "Protopage Bookmarks",
-		"icon" => "protopage",
-		"color" => "413FFF",
-	),
 	"pusha" => array(
 		"name" => "Pusha",
 		"icon" => "pusha",
 		"color" => "0072B8",
+	),
+	"kindle_it" => array(
+		"name" => "Push to Kindle",
+		"icon" => "kindle",
+		"color" => "1A1A1A",
 	),
 	"qzone" => array(
 		"name" => "Qzone",
 		"icon" => "qzone",
 		"color" => "2B82D9",
 	),
+	"raindrop_io" => array(
+		"name" => "Raindrop.io",
+		"icon" => "raindrop_io",
+		"color" => "0B7ED0",
+	),
 	"rediff" => array(
 		"name" => "Rediff MyPage",
 		"icon" => "rediff",
 		"color" => "D20000",
 	),
-	"renren" => array(
-		"name" => "Renren",
-		"icon" => "renren",
-		"color" => "005EAC",
-	),
-	"segnalo" => array(
-		"name" => "Segnalo",
-		"icon" => "segnalo",
-		"color" => "FF6500",
+	"refind" => array(
+		"name" => "Refind",
+		"icon" => "refind",
+		"color" => "1492ef",
 	),
 	"sina_weibo" => array(
 		"name" => "Sina Weibo",
@@ -417,60 +342,65 @@ $A2A_SHARE_SAVE_services = array(
 		"icon" => "slashdot",
 		"color" => "004242",
 	),
-	"sms" => array(
-		"name" => "SMS",
-		"icon" => "sms",
-		"color" => "6CBE45",
+	"snapchat" => array(
+		"name" => "Snapchat",
+		"icon" => "snapchat",
+		"color" => "1A1A1A",
 	),
-	"stumbleupon" => array(
-		"name" => "StumbleUpon",
-		"icon" => "stumbleupon",
-		"color" => "EF4E23",
-	),
-	"stumpedia" => array(
-		"name" => "Stumpedia",
-		"icon" => "stumpedia",
-		"color" => "FFC808",
+	"stocktwits" => array(
+		"name" => "StockTwits",
+		"icon" => "stocktwits",
+		"color" => "40576F",
 	),
 	"svejo" => array(
 		"name" => "Svejo",
 		"icon" => "svejo",
 		"color" => "5BD428",
 	),
-	"symbaloo_feeds" => array(
-		"name" => "Symbaloo Feeds",
+	"symbaloo_bookmarks" => array(
+		"name" => "Symbaloo Bookmarks",
 		"icon" => "symbaloo",
 		"color" => "6DA8F7",
+	),
+	"microsoft_teams" => array(
+		"name" => "Teams",
+		"icon" => "microsoft_teams",
+		"color" => "5059C9",
 	),
 	"telegram" => array(
 		"name" => "Telegram",
 		"icon" => "telegram",
 		"color" => "2CA5E0",
 	),
+	"threads" => array(
+		"name" => "Threads",
+		"icon" => "threads",
+		"color" => "1A1A1A",
+	),
+	"threema" => array(
+		"name" => "Threema",
+		"icon" => "threema",
+		"color" => "1A1A1A",
+	),
 	"trello" => array(
 		"name" => "Trello",
 		"icon" => "trello",
 		"color" => "0079BF",
 	),
-	"tuenti" => array(
-		"name" => "Tuenti",
-		"icon" => "tuenti",
-		"color" => "0075C9",
-	),
 	"twiddla" => array(
 		"name" => "Twiddla",
 		"icon" => "twiddla",
-		"color" => "2A2A2A",
+		"color" => "1A1A1A",
+	),
+	"twitter" => array(
+		"name" => "Twitter",
+		"icon" => "twitter",
+		"color" => "1D9BF0",
 	),
 	"typepad_post" => array(
-		"name" => "TypePad Post",
+		"name" => "TypePad",
 		"icon" => "typepad",
 		"color" => "D2DE61",
-	),
-	"viadeo" => array(
-		"name" => "Viadeo",
-		"icon" => "viadeo",
-		"color" => "2A2A2A",
 	),
 	"viber" => array(
 		"name" => "Viber",
@@ -482,16 +412,6 @@ $A2A_SHARE_SAVE_services = array(
 		"icon" => "vk",
 		"color" => "587EA3",
 	),
-	"wanelo" => array(
-		"name" => "Wanelo",
-		"icon" => "wanelo",
-		"color" => "9cb092",
-	),
-	"webnews" => array(
-		"name" => "Webnews",
-		"icon" => "webnews",
-		"color" => "CC2512",
-	),
 	"wechat" => array(
 		"name" => "WeChat",
 		"icon" => "wechat",
@@ -500,42 +420,27 @@ $A2A_SHARE_SAVE_services = array(
 	"wordpress" => array(
 		"name" => "WordPress",
 		"icon" => "wordpress",
-		"color" => "464646",
+		"color" => "585C60",
 	),
 	"wykop" => array(
 		"name" => "Wykop",
 		"icon" => "wykop",
 		"color" => "367DA9",
 	),
+	"x" => array(
+		"name" => "X",
+		"icon" => "x",
+		"color" => "1A1A1A",
+	),
 	"xing" => array(
 		"name" => "XING",
 		"icon" => "xing",
 		"color" => "165B66",
 	),
-	"yahoo_bookmarks" => array(
-		"name" => "Yahoo Bookmarks",
-		"icon" => "yahoo",
-		"color" => "400090",
-	),
 	"yahoo_mail" => array(
 		"name" => "Yahoo Mail",
 		"icon" => "yahoo",
 		"color" => "400090",
-	),
-	"yahoo_messenger" => array(
-		"name" => "Yahoo Messenger",
-		"icon" => "yim",
-		"color" => "400090",
-	),
-	"yoolink" => array(
-		"name" => "Yoolink",
-		"icon" => "yoolink",
-		"color" => "A2C538",
-	),
-	"youmob" => array(
-		"name" => "YouMob",
-		"icon" => "youmob",
-		"color" => "3B599D",
 	),
 	"yummly" => array(
 		"name" => "Yummly",
@@ -547,104 +452,140 @@ $A2A_SHARE_SAVE_services = array(
 
 $A2A_FOLLOW_services = array(
 	
-	'facebook' => array( 
-		'name' => 'Facebook', 
-		'href' => 'https://www.facebook.com/${id}',	
+	'facebook' => array(
+		'name' => 'Facebook',
+		'href' => 'https://www.facebook.com/${id}',
 		'icon' => 'facebook',
 		'color' => '3B5998',
 	),
-	'twitter' => array( 
-		'name' => 'Twitter', 
-		'href' => 'https://twitter.com/${id}',	
-		'icon' => 'twitter',
-		'color' => '55ACEE',
+	'threads' => array(
+		'name' => 'Threads',
+		'href' => 'https://www.threads.com/@${id}',
+		'icon' => 'threads',
+		'color' => '2A2A2A',
 	),
-	'instagram' => array( 
-		'name' => 'Instagram', 
-		'href' => 'https://www.instagram.com/${id}',	
+	'instagram' => array(
+		'name' => 'Instagram',
+		'href' => 'https://www.instagram.com/${id}',
 		'icon' => 'instagram',
 		'color' => 'E4405F',
 	),
-	'pinterest' => array( 
-		'name' => 'Pinterest', 
-		'href' => 'https://www.pinterest.com/${id}',	
+	'tiktok' => array(
+		'name' => 'TikTok',
+		'href' => 'https://www.tiktok.com/@${id}',
+		'icon' => 'tiktok',
+		'color' => '2A2A2A',
+	),
+	'pinterest' => array(
+		'name' => 'Pinterest',
+		'href' => 'https://www.pinterest.com/${id}',
 		'icon' => 'pinterest',
 		'color' => 'BD081C',
 	),
-	'behance' => array( 
-		'name' => 'Behance', 
-		'href' => 'https://www.behance.net/${id}',	
+	'behance' => array(
+		'name' => 'Behance',
+		'href' => 'https://www.behance.net/${id}',
 		'icon' => 'behance',
 		'color' => '007EFF',
 	),
-	'flickr' => array( 
-		'name' => 'Flickr', 
-		'href' => 'https://www.flickr.com/photos/${id}',	
+	'bluesky' => array(
+		'name' => 'Bluesky',
+		'href' => 'https://bsky.app/profile/${id}',
+		'icon' => 'bluesky',
+		'color' => '1285FE',
+	),
+	'flickr' => array(
+		'name' => 'Flickr',
+		'href' => 'https://www.flickr.com/photos/${id}',
 		'icon' => 'flickr',
 		'color' => 'FF0084',
 	),
-	'foursquare' => array( 
-		'name' => 'Foursquare', 
-		'href' => 'https://foursquare.com/${id}',	
+	'foursquare' => array(
+		'name' => 'Foursquare',
+		'href' => 'https://foursquare.com/${id}',
 		'icon' => 'foursquare',
 		'color' => 'F94877',
 	),
-	'github' => array( 
-		'name' => 'GitHub', 
-		'href' => 'https://github.com/${id}',	
+	'github' => array(
+		'name' => 'GitHub',
+		'href' => 'https://github.com/${id}',
 		'icon' => 'github',
 		'color' => '2A2A2A',
 	),
-	'google_plus' => array( 
-		'name' => 'Google+', 
-		'href' => 'https://plus.google.com/${id}',	
-		'icon' => 'google_plus',
-		'color' => 'DD4B39',
+	'google_maps' => array(
+		'name' => 'Google Maps',
+		'href' => 'https://goo.gl/maps/xweTPfsMoFTXHrCF7',
+		'icon' => 'google_maps',
+		'color' => '34A853',
 	),
-	'linkedin' => array( 
-		'name' => 'LinkedIn', 
-		'href' => 'https://www.linkedin.com/in/${id}',	
+	'linkedin' => array(
+		'name' => 'LinkedIn',
+		'href' => 'https://www.linkedin.com/in/${id}',
 		'icon' => 'linkedin',
 		'color' => '007BB5',
 	),
-	'linkedin_company' => array( 
-		'name' => 'LinkedIn Company', 
-		'href' => 'https://www.linkedin.com/company/${id}',	
+	'linkedin_company' => array(
+		'name' => 'LinkedIn Company',
+		'href' => 'https://www.linkedin.com/company/${id}',
 		'icon' => 'linkedin',
 		'color' => '007BB5',
 	),
-	'snapchat' => array( 
-		'name' => 'Snapchat', 
-		'href' => 'https://www.snapchat.com/add/${id}',	
+	'medium' => array(
+		'name' => 'Medium',
+		'href' => 'https://medium.com/@${id}',
+		'icon' => 'medium',
+		'color' => '2A2A2A',
+	),
+	'snapchat' => array(
+		'name' => 'Snapchat',
+		'href' => 'https://www.snapchat.com/add/${id}',
 		'icon' => 'snapchat',
-		'color' => '',
+		'color' => '2A2A2A',
 	),
-	'tumblr' => array( 
-		'name' => 'Tumblr', 
-		'href' => 'http://${id}.tumblr.com',	
+	'tumblr' => array(
+		'name' => 'Tumblr',
+		'href' => 'http://${id}.tumblr.com',
 		'icon' => 'tumblr',
 		'color' => '35465C',
 	),
-	'vimeo' => array( 
-		'name' => 'Vimeo', 
-		'href' => 'https://vimeo.com/${id}',	
+	'twitter' => array(
+		'name' => 'Twitter',
+		'href' => 'https://x.com/${id}',
+		'icon' => 'twitter',
+		'color' => '55ACEE',
+	),
+	'vimeo' => array(
+		'name' => 'Vimeo',
+		'href' => 'https://vimeo.com/${id}',
 		'icon' => 'vimeo',
 		'color' => '1AB7EA',
 	),
-	'youtube' => array( 
-		'name' => 'YouTube', 
-		'href' => 'https://www.youtube.com/user/${id}',	
-		'icon' => 'youtube',
-		'color' => 'CD201F',
+	'x' => array(
+		'name' => 'X',
+		'href' => 'https://x.com/${id}',
+		'icon' => 'x',
+		'color' => '2A2A2A',
 	),
-	'youtube_channel' => array( 
-		'name' => 'YouTube Channel', 
-		'href' => 'https://www.youtube.com/channel/${id}',	
-		'icon' => 'youtube',
-		'color' => 'CD201F',
+	'yelp' => array(
+		'name' => 'Yelp',
+		'href' => 'https://www.yelp.com/biz/greens-restaurant-san-francisco-5',
+		'icon' => 'yelp',
+		'color' => 'FF1A1A',
 	),
-	'feed' => array( 
-		'name' => 'RSS Feed', 
+	'youtube' => array(
+		'name' => 'YouTube',
+		'href' => 'https://www.youtube.com/user/${id}',
+		'icon' => 'youtube',
+		'color' => 'FF0000',
+	),
+	'youtube_channel' => array(
+		'name' => 'YouTube Channel',
+		'href' => 'https://www.youtube.com/channel/${id}',
+		'icon' => 'youtube',
+		'color' => 'FF0000',
+	),
+	'feed' => array(
+		'name' => 'RSS Feed',
 		'href' => 'http://www.example.com/feed/',
 		'icon' => 'feed',
 		'color' => 'e3702d',

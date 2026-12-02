@@ -14,7 +14,7 @@ if (!$isok) {
 
 // Check connection to data files
 $wpcontentdir = dirname(__FILE__).'/wp-content';
-$blogsdir = $wpcontentdir.'/uploads';
+$blogsdir = $wpcontentdir.'/blogs.dir';
 $isok = is_writable($blogsdir);
 if ($isok !== TRUE) {
 	$msg .= 'ERROR: No es pot accedir al sistema de fitxers. Reviseu el punt de muntatge '.$blogsdir;

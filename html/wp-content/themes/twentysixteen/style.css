@@ -4,10 +4,13 @@ Theme URI: https://wordpress.org/themes/twentysixteen/
 Author: the WordPress team
 Author URI: https://wordpress.org/
 Description: Twenty Sixteen is a modernized take on an ever-popular WordPress layout — the horizontal masthead with an optional right sidebar that works perfectly for blogs and websites. It has custom color options with beautiful default color schemes, a harmonious fluid grid using a mobile-first approach, and impeccable polish in every detail. Twenty Sixteen will make your WordPress look beautiful everywhere.
-Version: 1.2
+Version: 3.9
+Tested up to: 7.1
+Requires at least: 4.4
+Requires PHP: 5.2.4
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
-Tags: black, blue, gray, red, white, yellow, dark, light, one-column, two-columns, right-sidebar, fixed-layout, responsive-layout, accessibility-ready, custom-background, custom-colors, custom-header, custom-menu, editor-style, featured-images, flexible-header, microformats, post-formats, rtl-language-support, sticky-post, threaded-comments, translation-ready
+Tags: one-column, two-columns, right-sidebar, accessibility-ready, custom-background, custom-colors, custom-header, custom-menu, editor-style, featured-images, flexible-header, microformats, post-formats, rtl-language-support, sticky-post, threaded-comments, translation-ready, blog, block-patterns
 Text Domain: twentysixteen
 
 This theme, like WordPress, is licensed under the GPL.
@@ -213,6 +216,16 @@ input[type="radio"] {
 	padding: 0;
 }
 
+input[type="date"]::-webkit-inner-spin-button,
+input[type="date"]::-webkit-outer-spin-button,
+input[type="time"]::-webkit-inner-spin-button,
+input[type="time"]::-webkit-outer-spin-button,
+input[type="datetime-local"]::-webkit-inner-spin-button,
+input[type="datetime-local"]::-webkit-outer-spin-button,
+input[type="week"]::-webkit-inner-spin-button,
+input[type="week"]::-webkit-outer-spin-button,
+input[type="month"]::-webkit-inner-spin-button,
+input[type="month"]::-webkit-outer-spin-button,
 input[type="number"]::-webkit-inner-spin-button,
 input[type="number"]::-webkit-outer-spin-button {
 	height: auto;
@@ -276,7 +289,7 @@ optgroup {
 	font-variant: normal;
 	font-weight: normal;
 	line-height: 1;
-	speak: none;
+	speak: never;
 	text-align: center;
 	text-decoration: inherit;
 	text-transform: none;
@@ -332,6 +345,7 @@ blockquote {
 	font-style: italic;
 	line-height: 1.4736842105;
 	margin: 0 0 1.4736842105em;
+	overflow: hidden;
 	padding: 0 0 0 1.263157895em;
 }
 
@@ -369,6 +383,11 @@ blockquote em,
 blockquote i,
 blockquote cite {
 	font-style: normal;
+}
+
+blockquote :where(cite) em,
+blockquote :where(cite) i {
+	font-style: italic;
 }
 
 blockquote strong,
@@ -619,6 +638,11 @@ input[type="submit"]:focus {
 	outline-offset: -4px;
 }
 
+input[type="date"],
+input[type="time"],
+input[type="datetime-local"],
+input[type="week"],
+input[type="month"],
 input[type="text"],
 input[type="email"],
 input[type="url"],
@@ -636,6 +660,11 @@ textarea {
 	width: 100%;
 }
 
+input[type="date"]:focus,
+input[type="time"]:focus,
+input[type="datetime-local"]:focus,
+input[type="week"]:focus,
+input[type="month"]:focus,
 input[type="text"]:focus,
 input[type="email"]:focus,
 input[type="url"]:focus,
@@ -1260,13 +1289,14 @@ a:active {
 /* Text meant only for screen readers */
 .says,
 .screen-reader-text {
-	clip: rect(1px, 1px, 1px, 1px);
+	clip-path: inset(50%);
 	height: 1px;
 	overflow: hidden;
 	position: absolute !important;
 	width: 1px;
-	/* many screen reader and browser combinations announce broken words as they would appear visually */
+	/* Many screen reader and browser combinations announce broken words as they would appear visually. */
 	word-wrap: normal !important;
+	word-break: normal !important;
 }
 
 /* must have higher specificity than alternative color schemes inline styles */
@@ -1292,7 +1322,7 @@ a:active {
 }
 
 .site .skip-link:focus {
-	clip: auto;
+	clip-path: none;
 	height: auto;
 	left: 6px;
 	top: 7px;
@@ -1390,7 +1420,8 @@ blockquote:after,
 }
 
 .widget-area > :last-child,
-.widget > :last-child {
+.widget > :last-child,
+.widget > nav > :last-child {
 	margin-bottom: 0;
 }
 
@@ -1417,8 +1448,23 @@ blockquote:after,
 	margin: 0;
 }
 
+.widget_calendar .wp-calendar-nav {
+	display: table;
+	width: 100%;
+}
+
+.widget_calendar .wp-calendar-nav span {
+	display: table-cell;
+}
+
+.widget_calendar .wp-calendar-nav-prev,
+.widget_calendar .wp-calendar-nav-next {
+	width: 40%;
+}
+
 .widget_calendar td,
-.widget_calendar th {
+.widget_calendar th,
+.widget_calendar .wp-calendar-nav span {
 	line-height: 2.5625;
 	padding: 0;
 	text-align: center;
@@ -1491,6 +1537,15 @@ blockquote:after,
 	line-height: 1;
 	margin: 0 0.1875em 0.4375em 0;
 	padding: 0.5625em 0.4375em 0.5em;
+}
+
+.tagcloud ul {
+	list-style-type: none;
+	margin-left: 0;
+}
+
+.tagcloud ul li {
+	display: inline-block;
 }
 
 .tagcloud a:hover,
@@ -2364,6 +2419,16 @@ body.search-no-results .page-header {
 	top: -5px;
 }
 
+.comment-form #wp-comment-cookies-consent {
+	margin: 0 10px 0 0;
+}
+
+.comment-form .comment-form-cookies-consent label {
+	display: inline;
+	font-family: Merriweather, Georgia, serif;
+	letter-spacing: 0;
+	text-transform: none;
+}
 
 /**
  * 11.5 - Sidebar
@@ -2411,6 +2476,16 @@ body.search-no-results .page-header {
 	font-family: Montserrat, sans-serif;
 	opacity: 0.7;
 	padding: 0 0.307692308em 0 0.538461538em;
+}
+
+.site-footer span[role=separator] {
+	font-family: Montserrat, sans-serif;
+	opacity: 0.7;
+	padding: 0 0.307692308em 0 0.538461538em;
+}
+
+.site-footer span[role=separator]::before {
+	content: '\002f';
 }
 
 
@@ -2706,6 +2781,10 @@ p > video {
  */
 
 @media screen and (min-width: 44.375em) {
+	html {
+		scroll-padding-top: calc( var(--wp-admin--admin-bar--height, 0px) + 21px );
+	}
+
 	body:not(.custom-background-image):before,
 	body:not(.custom-background-image):after {
 		background: inherit;
@@ -3193,6 +3272,11 @@ p > video {
 		padding: 0.846153846em;
 	}
 
+	.widget input[type="date"],
+	.widget input[type="time"],
+	.widget input[type="datetime-local"],
+	.widget input[type="week"],
+	.widget input[type="month"],
 	.widget input[type="text"],
 	.widget input[type="email"],
 	.widget input[type="url"],
@@ -3247,7 +3331,8 @@ p > video {
 	}
 
 	.widget_calendar td,
-	.widget_calendar th {
+	.widget_calendar th,
+	.widget_calendar .wp-calendar-nav span {
 		line-height: 2.6923076923;
 		padding: 0;
 	}
@@ -3325,17 +3410,7 @@ p > video {
 	}
 
 	.site-footer .social-navigation {
-		margin: 0;
-		-webkit-order: 2;
-		-ms-flex-order: 2;
-		order: 2;
-	}
-
-	.site-info {
-		margin: 0.538461538em auto 0.538461538em 0;
-		-webkit-order: 1;
-		-ms-flex-order: 1;
-		order: 1;
+		width: 100%;
 	}
 
 	.no-sidebar .content-area {
@@ -3535,6 +3610,7 @@ p > video {
 		max-width: 140%;
 	}
 
+	body:not(.search-results) article:not(.type-page) .gallery-item img.below-entry-meta,
 	body:not(.search-results) article:not(.type-page) figure.below-entry-meta img.below-entry-meta,
 	body:not(.search-results) article:not(.type-page) table figure.below-entry-meta,
 	body:not(.search-results) article:not(.type-page) table img.below-entry-meta {
@@ -3951,10 +4027,3 @@ p > video {
 		padding: 0;
 	}
 }
-
-/* XTEC ************ AFEGIT - Customize styles simple calendar */
-/* 2017.03.08 @xaviernietosanchez */
-.widget .simcal-week-day{
-	white-space: nowrap !important;
-}
-/* ************ FI */

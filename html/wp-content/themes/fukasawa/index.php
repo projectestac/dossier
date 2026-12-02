@@ -2,52 +2,87 @@
 
 <div class="content">
 																	                    
-	<?php if (have_posts()) : ?>
-	
-		<?php
-		$paged = (get_query_var('paged')) ? get_query_var('paged') : 1;
-		$total_post_count = wp_count_posts();
-		$published_post_count = $total_post_count->publish;
-		$total_pages = ceil( $published_post_count / $posts_per_page );
-		
-		if ( "1" < $paged ) : ?>
-		
-			<div class="page-title">
+	<?php 
+
+	$paged = get_query_var( 'paged' ) ? get_query_var( 'paged' ) : 1;
+
+	$archive_title = '';
+	$archive_subtitle = '';
+
+	if ( is_archive() ) {
+		$archive_title = get_the_archive_title();
+	} elseif ( is_search() ) {
+		$archive_title = sprintf( _x( 'Search results: "%s"', 'Variable: search query text', 'fukasawa' ), get_search_query() );
+	} elseif ( $paged > 1 ) {
+		$archive_title = sprintf( __( 'Page %1$s of %2$s', 'fukasawa' ), $paged, $wp_query->max_num_pages );
+	}
+
+	if ( ( is_archive() || is_search() ) && 1 < $wp_query->max_num_pages ) {
+		$archive_subtitle = sprintf( __( 'Page %1$s of %2$s', 'fukasawa' ), $paged, $wp_query->max_num_pages );
+	}
+
+	$archive_description = get_the_archive_description();
+
+	if ( $archive_title ) : ?>
+
+		<div class="page-title">
 			
-				<h4><?php printf( __('Page %s of %s', 'fukasawa'), $paged, $wp_query->max_num_pages ); ?></h4>
-				
-			</div> <!-- /page-title -->
-			
-			<div class="clear"></div>
-		
-		<?php endif; ?>
+			<div class="section-inner clear">
 	
+				<h1 class="archive-title">
+					<?php 
+					echo $archive_title;
+					
+					if ( $archive_subtitle ) {
+						echo '<span class="archive-subtitle">' . $archive_subtitle . '</span>';
+					} 
+					?>
+					
+				</h1>
+
+				<?php if ( $archive_description ) : ?>
+
+					<div class="archive-description">
+						<?php echo wp_kses_post( wpautop( $archive_description ) ); ?>
+					</div><!-- .archive-description -->
+
+				<?php endif; ?>
+						
+			</div><!-- .section-inner -->
+			
+		</div><!-- .page-title -->
+
+	<?php endif; ?>
+
+	<?php if ( have_posts() ) : ?>
+
 		<div class="posts" id="posts">
 				
-	    	<?php while (have_posts()) : the_post(); ?>
-	    	
-	    		<?php get_template_part( 'content', get_post_format() ); ?>
-	    			        		            
-	        <?php endwhile; ?>
-        	                    
-		<?php endif; ?>
-		
-	</div> <!-- /posts -->
-	
-	<?php if ( $wp_query->max_num_pages > 1 ) : ?>
-		
-		<div class="archive-nav">
-				
-			<?php echo get_next_posts_link( __('Older posts', 'fukasawa') . ' &rarr;'); ?>
-				
-			<?php echo get_previous_posts_link( '&larr; ' . __('Newer posts', 'fukasawa')); ?>
+			<?php 
 			
-			<div class="clear"></div>
-						
-		</div> <!-- /archive-nav -->
-						
+			while ( have_posts() ) : the_post();
+				$template_part_name = get_post_type() == 'post' ? get_post_format() : get_post_type();
+				get_template_part( 'content', $template_part_name );
+			endwhile; 
+
+			?>
+		
+		</div><!-- .posts -->
+
+		<?php get_template_part( 'pagination' ); ?>
+
+	<?php elseif ( is_search() ) : ?>
+
+		<div class="post-content">
+        	            
+            <p><?php _e( "We couldn't find any results for your search query. You can give it another try through the search form below.", 'fukasawa' ); ?></p>
+            
+            <?php get_search_form(); ?>
+            
+        </div><!-- .post-content -->
+
 	<?php endif; ?>
 		
-</div> <!-- /content -->
+</div><!-- .content -->
 	              	        
 <?php get_footer(); ?>

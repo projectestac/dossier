@@ -1,92 +1,86 @@
 <?php
 /**
- * The base configurations of the WordPress.
+ * The base configuration for WordPress.
  *
- * This file has the following configurations: MySQL settings, Table Prefix,
- * Secret Keys, WordPress Language, and ABSPATH. You can find more information
- * by visiting {@link http://codex.wordpress.org/Editing_wp-config.php Editing
- * wp-config.php} Codex page. You can get the MySQL settings from your web host.
+ * This file contains the following configurations: Database settings, Secret keys,
+ * Database table prefix, LudicrousDB settings, Multisite settings and ABSPATH.
  *
- * This file is used by the wp-config.php creation script during the
- * installation. You don't have to use the web site, you can just copy this file
- * to "wp-config.php" and fill in the values.
+ * This file is copied to "wp-config.php" during the provisioning of the VM.
+ * Fill in the values according to the environment.
+ *
+ * @link https://developer.wordpress.org/advanced-administration/wordpress/wp-config/
  *
  * @package WordPress
  */
 
-include_once dirname(__FILE__) . '/wp-includes/xtec/lib.php';
+/** WordPress environment type: local, development, staging, production */
+const WP_ENVIRONMENT_TYPE = 'local';
 
-global $isAgora, $isBlocs;
-
-$isAgora = false;
-$isBlocs = true;
-
-// ** DB settings - You can get this info from your web host ** //
-/** The name of the database for WordPress */
-define('WP_CACHE', true); //Added by WP-Cache Manager
-define('WPCACHEHOME', '/dades/dossier/html/wp-content/plugins/wp-super-cache/' ); //Added by WP-Cache Manager
-define('DB_NAME', 'dossier_global');
+/** Google API key */
+const WP_GOOGLE_API_KEY = '';
 
 /**
- * DES, INT, ACC, PRO, FRM.
+ * Used in xtec-mail extension. The mails are sent through the service EnviaCorreu in the environment INT, PRE or PRO,
+ * which is only reachable from the network of the Departament. Without the environment, WordPress sends the mails.
  */
-define('ENVIRONMENT', 'DES');
+const XTEC_MAIL_IDAPP = 'XTECBLOCS';
+// const XTEC_MAIL_ENVIRONMENT = 'PRO';
 
-// Used in e-mail web service extension
-define('XTEC_MAIL_IDAPP', 'XTECBLOCS');
+/** The name of the database for WordPress */
+const DB_NAME = 'xtec_blocs_global';
 
 /** Database username */
-define('DB_USER', 'root');
+const DB_USER = 'root';
 
 /** Database password */
-define('DB_PASSWORD', 'agora');
+const DB_PASSWORD = 'agora';
 
 /** Database hostname */
-define('DB_HOST', 'localhost:3306');
+const DB_HOST = 'localhost';
 
-/** Database Charset to use in creating database tables. */
-define('DB_CHARSET', 'utf8');
+/** Database charset to use in creating database tables. */
+const DB_CHARSET = 'utf8mb4';
 
-/** The Database Collate type. Don't change this if in doubt. */
-define('DB_COLLATE', '');
+/** The database collate type. Don't change this if in doubt. */
+const DB_COLLATE = '';
 
-/**
- * Proxy configuration.
- */
-//define('WP_PROXY_HOST', '');
-//define('WP_PROXY_PORT', '');
+/** Proxy configuration */
+//const WP_PROXY_HOST = '';
+//const WP_PROXY_PORT = '';
 
 /**#@+
- * Authentication Unique Keys and Salts.
+ * Authentication unique keys and salts.
  *
- * Change these to different unique phrases!
- * You can generate these using the {@link https://api.wordpress.org/secret-key/1.1/salt/ WordPress.org secret-key service}
- * You can change these at any point in time to invalidate all existing cookies. This will force all users to have to log in again.
+ * Change these to different unique phrases! You can generate these using
+ * the {@link https://api.wordpress.org/secret-key/1.1/salt/ WordPress.org secret-key service}.
+ *
+ * You can change these at any point in time to invalidate all existing cookies.
+ * This will force all users to have to log in again.
  *
  * @since 2.6.0
  */
-define('AUTH_KEY',         'put your unique phrase here');
-define('SECURE_AUTH_KEY',  'put your unique phrase here');
-define('LOGGED_IN_KEY',    'put your unique phrase here');
-define('NONCE_KEY',        'put your unique phrase here');
-define('AUTH_SALT',        'put your unique phrase here');
-define('SECURE_AUTH_SALT', 'put your unique phrase here');
-define('LOGGED_IN_SALT',   'put your unique phrase here');
-define('NONCE_SALT',       'put your unique phrase here');
+const AUTH_KEY = 'put your unique phrase here';
+const SECURE_AUTH_KEY = 'put your unique phrase here';
+const LOGGED_IN_KEY = 'put your unique phrase here';
+const NONCE_KEY = 'put your unique phrase here';
+const AUTH_SALT = 'put your unique phrase here';
+const SECURE_AUTH_SALT = 'put your unique phrase here';
+const LOGGED_IN_SALT = 'put your unique phrase here';
+const NONCE_SALT = 'put your unique phrase here';
 
 /**#@-*/
 
 /**
- * WordPress Database Table prefix.
+ * WordPress database table prefix.
  *
- * You can have multiple installations in one database if you give each a unique
- * prefix. Only numbers, letters, and underscores please!
+ * You can have multiple installations in one database if you give each
+ * a unique prefix. Only numbers, letters, and underscores please!
  */
-$table_prefix  = 'wp_';
+$table_prefix = 'wp_';
 
-/** HyperDB settings */
-define('DB_PREFIX', 'dossier_'); // HyperDB databases prefix
-define('DB_NUMS', 3); // HyperDB additional databases
+/** LudicrousDB settings (see db-config.php) */
+const DB_PREFIX = 'xtec_blocs_'; // LudicrousDB databases prefix
+const DB_NUMS = 3; // LudicrousDB additional databases
 
 /**
  * For developers: WordPress debugging mode.
@@ -95,45 +89,40 @@ define('DB_NUMS', 3); // HyperDB additional databases
  * It is strongly recommended that plugin and theme developers use WP_DEBUG
  * in their development environments.
  */
-define('WP_DEBUG', true);
-define('XTEC_DEBUG_HYPERDB', false);
-define('XTEC_DEBUG_SHOW_ALL_MESSAGES', false);
+const WP_DEBUG = false;
+const WP_DEBUG_DISPLAY = false;
 
-define('AUTOMATIC_UPDATER_DISABLED', true);
+const AUTOMATIC_UPDATER_DISABLED = true;
 
-define('WP_ALLOW_MULTISITE', true);
+const WP_ALLOW_MULTISITE = true;
 
-define('MULTISITE', true);  // If tables wp_1_xxxx are NOT present
-// define('MULTISITE', false);  // If tables wp_1_xxxx ARE present
-define('SUBDOMAIN_INSTALL', false);
-define('DOMAIN_CURRENT_SITE','dossier-virtual.xtec.cat');
-define('PATH_CURRENT_SITE', '/');
-define('SITE_ID_CURRENT_SITE', 1);
-define('BLOG_ID_CURRENT_SITE', 1);
+const MULTISITE = true; // If tables wp_1_xxxx are NOT present
+// const MULTISITE = false; // If tables wp_1_xxxx ARE present
+const SUBDOMAIN_INSTALL = false;
+const DOMAIN_CURRENT_SITE = 'blocs-aws.xtec.cat';
+const PATH_CURRENT_SITE = '/';
+const SITE_ID_CURRENT_SITE = 1;
+const BLOG_ID_CURRENT_SITE = 1;
 
 /**
  * Default blog creation theme.
  */
-define('WP_DEFAULT_THEME', 'fukasawa');
-
-/*
- * Blog id for the master (to create the others from this)
- */
-define('DOSSIER_MASTER_BLOG', 2);
+const WP_DEFAULT_THEME = 'twentytwentyfive';
 
 /**
  * HTTPS config.
  */
-define('FORCE_SSL_ADMIN', true);
-if (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && ( $_SERVER['HTTP_X_FORWARDED_PROTO'] == 'https')) {
+const FORCE_SSL_ADMIN = true;
+if (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && ($_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https')) {
     $_SERVER['HTTPS'] = 'on';
 }
 
-/* That's all, stop editing! Happy blogging. */
+/* That's all, stop editing! Happy publishing. */
 
 /** Absolute path to the WordPress directory. */
-if ( !defined('ABSPATH') )
-	define('ABSPATH', dirname(__FILE__) . '/');
+if (!defined('ABSPATH')) {
+    define('ABSPATH', __DIR__ . '/');
+}
 
 /** Sets up WordPress vars and included files. */
-require_once(ABSPATH . 'wp-settings.php');
+require_once ABSPATH . 'wp-settings.php';

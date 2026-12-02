@@ -1,6 +1,10 @@
-<?php if ( post_password_required() ) return; ?>
+<?php 
 
-<?php if ( have_comments() ) : ?>
+if ( post_password_required() ) {
+	return;
+}
+
+if ( have_comments() ) : ?>
 
 	<div class="comments-container">
 	
@@ -10,18 +14,9 @@
 			
 			<h2 class="comments-title">
 			
-				<?php
-// XTEC ************ MODIFICAT - Avoid warning when debugging
-// 2016.12.28 @sarjona -->
-				echo count($wp_query->comments_by_type['comment']) . ' ';
-				echo _n( 'Comment' , 'Comments' , count($wp_query->comments_by_type['comment']), 'fukasawa' );
-//************ ORIGINAL
-/*
-				echo count($wp_query->comments_by_type[comment]) . ' ';
-				echo _n( 'Comment' , 'Comments' , count($wp_query->comments_by_type[comment]), 'fukasawa' );
-*/
-//************ FI
- ?>
+				<?php 
+				$comment_count = get_comments_number();
+				printf( _n( '%s Comment', '%s Comments', $comment_count, 'fukasawa' ), $comment_count ); ?>
 				
 			</h2>
 		
@@ -31,14 +26,15 @@
 				    <?php wp_list_comments( array( 'type' => 'comment', 'callback' => 'fukasawa_comment' ) ); ?>
 				</ol>
 				
-				<?php if (!empty($comments_by_type['pings'])) : ?>
+				<?php if ( ! empty( $comments_by_type['pings'] ) ) : ?>
 				
 					<div class="pingbacks">
 										
 						<h3 class="pingbacks-title">
 						
-							<?php echo count($wp_query->comments_by_type[pings]) . ' ';
-							echo _n( 'Pingback', 'Pingbacks', count($wp_query->comments_by_type[pings]), 'fukasawa' ); ?>
+							<?php 
+							$pingback_count = count( $wp_query->comments_by_type['pings'] );
+							printf( _n( '%s Pingback', '%s Pingbacks', $pingback_count, 'fukasawa' ), $pingback_count ); ?>
 						
 						</h3>
 					
@@ -46,94 +42,39 @@
 						    <?php wp_list_comments( array( 'type' => 'pings', 'callback' => 'fukasawa_comment' ) ); ?>
 						</ol>
 							
-					</div> <!-- /pingbacks -->
+					</div><!-- .pingbacks -->
 				
 				<?php endif; ?>
 						
 				<?php if ( get_comment_pages_count() > 1 && get_option( 'page_comments' ) ) : ?>
 					
-					<div class="comments-nav" role="navigation">
+					<div class="comments-nav clear" role="navigation">
 					
 						<div class="fleft">
-											
 							<?php previous_comments_link( '&larr; ' . __( 'Older', 'fukasawa' ) . '<span> ' . __( 'Comments', 'fukasawa' ) . '</span>' ); ?>
-						
 						</div>
 						
 						<div class="fright">
-						
 							<?php next_comments_link( __( 'Newer', 'fukasawa' ) . '<span> ' . __( 'Comments','fukasawa' ) . '</span>' . ' &rarr;' ); ?>
-						
 						</div>
 						
-						<div class="clear"></div>
-						
-					</div> <!-- /comment-nav-below -->
+					</div><!-- .comments-nav-below -->
 					
 				<?php endif; ?>
 				
-			</div> <!-- /comments -->
+			</div><!-- .comments -->
 			
-		</div> <!-- /comments-inner -->
+		</div><!-- .comments-inner -->
 		
-	</div> <!-- /comments-container -->
+	</div><!-- .comments-container -->
 	
-<?php endif; ?>
+	<?php 
+endif;
 
-<?php if ( ! comments_open() && ! is_page() ) : ?>
+if ( comments_open() ) echo '<div class="respond-container">';
 
-	<div class="comments-container">
-	
-		<div class="comments-inner">
+comment_form();
 
-			<p class="no-comments"><?php _e( 'Comments are closed.', 'fukasawa' ); ?></p>
-		
-		</div>
-		
-	</div>
-	
-<?php endif; ?>
-
-<?php $comments_args = array(
-
-	'comment_notes_before' => 
-		'',
-		
-	'comment_notes_after' =>
-		'',
-
-	'comment_field' => 
-		'<p class="comment-form-comment">
-			<label for="comment">' . __('Comment','fukasawa') . '</label>
-			<textarea id="comment" name="comment" cols="45" rows="6" required></textarea>
-		</p>',
-	
-	'fields' => apply_filters( 'comment_form_default_fields', array(
-	
-		'author' =>
-			'<p class="comment-form-author">
-				<label for="author">' . __('Name','fukasawa') . ( $req ? '<span class="required">*</span>' : '' ) . '</label> 
-				<input id="author" name="author" type="text" value="' . esc_attr( $commenter['comment_author'] ) . '" size="30" />
-			</p>',
-		
-		'email' =>
-			'<p class="comment-form-email">
-				<label for="email">' . __('Email','fukasawa') . ( $req ? '<span class="required">*</span>' : '' ) . '</label> 
-				<input id="email" name="email" type="text" value="' . esc_attr(  $commenter['comment_author_email'] ) . '" size="30" />
-			</p>',
-		
-		'url' =>
-			'<p class="comment-form-url">
-				<label for="url">' . __('Website','fukasawa') . '</label>
-				<input id="url" name="url" type="text" value="' . esc_attr( $commenter['comment_author_url'] ) . '" size="30" />
-			</p>')
-	),
-);
-
-if ( comments_open() ) { echo '<div class="respond-container">'; }
-
-comment_form($comments_args);
-
-if ( comments_open() ) { echo '</div> <!-- /respond-container -->'; }
+if ( comments_open() ) echo '</div><!-- .respond-container -->';
 
 ?>
