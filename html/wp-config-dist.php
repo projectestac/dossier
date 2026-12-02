@@ -27,7 +27,7 @@ const XTEC_MAIL_IDAPP = 'XTECBLOCS';
 // const XTEC_MAIL_ENVIRONMENT = 'PRO';
 
 /** The name of the database for WordPress */
-const DB_NAME = 'xtec_blocs_global';
+const DB_NAME = 'dossier_global';
 
 /** Database username */
 const DB_USER = 'root';
@@ -79,7 +79,7 @@ const NONCE_SALT = 'put your unique phrase here';
 $table_prefix = 'wp_';
 
 /** LudicrousDB settings (see db-config.php) */
-const DB_PREFIX = 'xtec_blocs_'; // LudicrousDB databases prefix
+const DB_PREFIX = 'dossier_'; // LudicrousDB databases prefix
 const DB_NUMS = 3; // LudicrousDB additional databases
 
 /**
@@ -99,7 +99,7 @@ const WP_ALLOW_MULTISITE = true;
 const MULTISITE = true; // If tables wp_1_xxxx are NOT present
 // const MULTISITE = false; // If tables wp_1_xxxx ARE present
 const SUBDOMAIN_INSTALL = false;
-const DOMAIN_CURRENT_SITE = 'blocs-aws.xtec.cat';
+const DOMAIN_CURRENT_SITE = 'dossier-aws.xtec.cat';
 const PATH_CURRENT_SITE = '/';
 const SITE_ID_CURRENT_SITE = 1;
 const BLOG_ID_CURRENT_SITE = 1;
@@ -107,7 +107,12 @@ const BLOG_ID_CURRENT_SITE = 1;
 /**
  * Default blog creation theme.
  */
-const WP_DEFAULT_THEME = 'twentytwentyfive';
+const WP_DEFAULT_THEME = 'fukasawa';
+
+/**
+ * Blog used as the template of the new blogs (see dossier-functions.php).
+ */
+const DOSSIER_MASTER_BLOG = 2;
 
 /**
  * HTTPS config.

@@ -159,6 +159,7 @@ $wpdb->add_table('global', 'wp_options');
 $wpdb->add_table('global', 'wp_postmeta');
 $wpdb->add_table('global', 'wp_posts');
 $wpdb->add_table('global', 'wp_terms');
+$wpdb->add_table('global', 'wp_termmeta');
 $wpdb->add_table('global', 'wp_term_relationships');
 $wpdb->add_table('global', 'wp_term_taxonomy');
 
