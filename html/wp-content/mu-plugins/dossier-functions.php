@@ -63,6 +63,7 @@ function dossier_signup_init(): void
 {
     add_filter('gettext', 'dossier_signup_gettext', 10, 3);
     add_filter('signup_another_blog_init', 'dossier_signup_another_blog_init');
+    add_filter('get_blogs_of_user', 'dossier_signup_blogs_of_user');
     add_filter('wpmu_validate_blog_signup', 'dossier_validate_blog_signup', 20);
     add_filter('xtec_site_cloner_template', 'dossier_signup_template');
     // After XTEC Site Cloner (50), which gives the new blog the options and the visibility of the template
@@ -132,6 +133,19 @@ function dossier_signup_another_blog_init($signup_defaults): array
     }
 
     return $signup_defaults;
+}
+
+/**
+ * Leaves the main site out of the list of the blogs of the user shown in wp-signup.php, because all the users are
+ * members of it. dossier_one_blog_only() is not affected: it looks for the blog of the user.
+ *
+ * @param array $sites Blogs of the user, indexed by their ID.
+ * @return array
+ */
+function dossier_signup_blogs_of_user($sites): array
+{
+    unset($sites[get_main_site_id()]);
+    return $sites;
 }
 
 /**
@@ -211,8 +225,8 @@ function dossier_signup_initialize_site($site): void
 function dossier_signup_blogform($errors): void
 {
     // Add styles and js files
-    wp_enqueue_style('dossier-style', content_url() . '/mu-plugins/assets/styles/dossier-styles.css');
-    wp_register_script('dossier-js', content_url() . '/mu-plugins/assets/javascript/dossier-js.js', array('jquery'), '1.1', true);
+    wp_enqueue_style('dossier-style', content_url() . '/mu-plugins/assets/styles/dossier-styles.css', array(), '1.2');
+    wp_register_script('dossier-js', content_url() . '/mu-plugins/assets/javascript/dossier-js.js', array('jquery'), '1.2', true);
     wp_enqueue_script('dossier-js');
 
     $error = is_wp_error($errors) ? $errors->get_error_message('terms_of_use') : '';
@@ -220,19 +234,18 @@ function dossier_signup_blogform($errors): void
 
     // Show the option to accept the terms of use
     ?>
-    <p>
-    <?php
-    if ($error) : ?>
-        <p class="error" id="wp-signup-terms-of-use-error"><?php echo esc_html($error); ?></p>
-    <?php endif; ?>
-    <label for="terms_of_use">
-        <input type="checkbox" name="terms_of_use" id="terms_of_use" class="input" <?php checked($checked); ?> />
-        <a id="text-terms-of-use" href="#terms-of-use"><?php _e('I accept the terms of use', 'dossier-functions'); ?></a>
-    </label>
-    <div id="conditions-terms-of-use">
-        <p><?php echo get_site_option('xtec_terms_of_use'); ?></p>
+    <div id="terms-of-use">
+        <?php if ($error) : ?>
+            <p class="error" id="wp-signup-terms-of-use-error"><?php echo esc_html($error); ?></p>
+        <?php endif; ?>
+        <label for="terms_of_use">
+            <input type="checkbox" name="terms_of_use" id="terms_of_use" class="input" <?php checked($checked); ?> />
+            <a id="text-terms-of-use" href="#terms-of-use"><?php _e('I accept the terms of use', 'dossier-functions'); ?></a>
+        </label>
+        <div id="conditions-terms-of-use">
+            <p><?php echo get_site_option('xtec_terms_of_use'); ?></p>
+        </div>
     </div>
-    </p>
     <?php
 }
 
@@ -344,8 +357,13 @@ class dossier_add_settings_field
      */
     public function fields_html(): void
     {
-        $xtec_blog_public = get_option('xtec_blog_public', false);
-        $xtec_blog_public = (false === $xtec_blog_public) ? '1' : $xtec_blog_public;
+        if (!is_admin() && isset($_POST['xtec_blog_public']) && in_array($_POST['xtec_blog_public'], array('1', '2', '3'), true)) {
+            // Form of wp-signup.php shown again with errors: keep the choice of the user
+            $xtec_blog_public = $_POST['xtec_blog_public'];
+        } else {
+            $xtec_blog_public = get_option('xtec_blog_public', false);
+            $xtec_blog_public = (false === $xtec_blog_public) ? '1' : (string)$xtec_blog_public;
+        }
 
         ?>
         <p>

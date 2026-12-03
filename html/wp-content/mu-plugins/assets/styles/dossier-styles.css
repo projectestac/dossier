@@ -19,3 +19,8 @@
 #setupform #blog_title {
     color: #000000;
 }
+
+/* Paragraphs of wp-signup.php whose text is removed with the gettext filter */
+.mu_register p:empty {
+    display: none;
+}
