@@ -687,41 +687,68 @@ class dossier_widget_latest_blogs extends WP_Widget
      */
     public function widget($args, $instance): void
     {
-        global $wpdb;
-
-        $before_widget = $args['before_widget'];
-        $after_widget = $args['after_widget'];
-        $before_title = $args['before_title'];
-        $after_title = $args['after_title'];
         $title = (!empty($instance['title'])) ? $instance['title'] : __('Latest created blogs', 'dossier-functions');
-        $number_of_blogs = (!empty($instance['number_of_blogs'])) ? $instance['number_of_blogs'] : 5;
-        $number_of_blogs *= 2; // Some blogs may be private or of restricted access. This is a workaround to reduce the problem.
+        $title = apply_filters('widget_title', $title, $instance, $this->id_base);
+        $number_of_blogs = absint($instance['number_of_blogs'] ?? 0) ?: 5;
 
-        echo $before_widget;
-        echo $before_title . $title . $after_title;
-
-        $blogs = $wpdb->get_results("SELECT `blog_id`, `path` FROM `wp_blogs` WHERE `public` = 1  AND `deleted` = 0 ORDER BY `registered` DESC LIMIT $number_of_blogs");
-
+        echo $args['before_widget'];
+        echo $args['before_title'] . esc_html($title) . $args['after_title'];
         echo '<ul>';
 
-        $count = 0;
-        $total = $number_of_blogs / 2;
-
-        foreach ($blogs as $blog) {
-            if ($count >= $total) {
-                continue; // Maximum number of blogs reached!
-            }
-
-            $xtec_blog_public = get_blog_option($blog->blog_id, 'xtec_blog_public', false);
-
-            if ((false === $xtec_blog_public) || ('1' === $xtec_blog_public)) {
-                $url = get_site_url($blog->blog_id);
-                echo '<li><a href="' . $url . '" target="_blank">' . trim($blog->path, '/') . '</a></li>';
-                $count++;
-            }
+        foreach ($this->get_latest_public_blogs($number_of_blogs) as $blog) {
+            echo '<li><a href="' . esc_url(get_site_url($blog->id)) . '" target="_blank">' . esc_html(trim($blog->path, '/')) . '</a></li>';
         }
 
-        echo $after_widget;
+        echo '</ul>';
+        echo $args['after_widget'];
+    }
+
+    /**
+     * Gets the latest created blogs which are visible to everybody (xtec_blog_public is 1 or not set). The main site
+     * and the template of the new blogs (DOSSIER_MASTER_BLOG) are not blogs of users, so they are left out.
+     *
+     * @param int $number_of_blogs Maximum number of blogs.
+     * @return WP_Site[]
+     */
+    private function get_latest_public_blogs(int $number_of_blogs): array
+    {
+        $excluded = array(get_main_site_id());
+        if (defined('DOSSIER_MASTER_BLOG')) {
+            $excluded[] = (int)DOSSIER_MASTER_BLOG;
+        }
+
+        // Some blogs are private or of restricted access, so the blogs are read in pages until there are enough
+        $page_size = $number_of_blogs * 2;
+        $offset = 0;
+        $blogs = array();
+
+        do {
+            $sites = get_sites(array(
+                'site__not_in' => $excluded,
+                'public' => 1,
+                'archived' => 0,
+                'spam' => 0,
+                'deleted' => 0,
+                'orderby' => 'registered',
+                'order' => 'DESC',
+                'number' => $page_size,
+                'offset' => $offset,
+            ));
+
+            foreach ($sites as $site) {
+                $xtec_blog_public = get_blog_option($site->id, 'xtec_blog_public', false);
+                if ((false === $xtec_blog_public) || ('1' === (string)$xtec_blog_public)) {
+                    $blogs[] = $site;
+                    if (count($blogs) >= $number_of_blogs) {
+                        break 2;
+                    }
+                }
+            }
+
+            $offset += $page_size;
+        } while (count($sites) === $page_size);
+
+        return $blogs;
     }
 
     /**
@@ -734,7 +761,7 @@ class dossier_widget_latest_blogs extends WP_Widget
     public function form($instance): void
     {
         $title = !empty ($instance['title']) ? $instance['title'] : __('Latest created blogs', 'dossier-functions');
-        $number_of_blogs = $instance['number_of_blogs'] ?? 5;
+        $number_of_blogs = absint($instance['number_of_blogs'] ?? 0) ?: 5;
         ?>
 
         <p>
@@ -772,7 +799,7 @@ class dossier_widget_latest_blogs extends WP_Widget
     {
         $instance = array();
         $instance['title'] = (!empty($new_instance['title'])) ? strip_tags($new_instance['title']) : '';
-        $instance['number_of_blogs'] = (!empty($new_instance['number_of_blogs'])) ? strip_tags($new_instance['number_of_blogs']) : 5;
+        $instance['number_of_blogs'] = absint($new_instance['number_of_blogs'] ?? 0) ?: 5;
 
         return $instance;
     }
