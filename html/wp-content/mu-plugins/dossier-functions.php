@@ -428,12 +428,6 @@ add_filter('whitelist_options', 'dossier_save_extra_options');
  */
 function dossier_access_control(): void
 {
-    // Validators get the role in the blog they visit, wherever they logged in. With OAuth, the login is always in the
-    // main site, so wp_login doesn't give them the role in the other blogs
-    if (is_user_logged_in()) {
-        dossier_switch_blog();
-    }
-
     $xtec_blog_public = get_option('xtec_blog_public');
 
     // Block access to anonymous access. Done here to avoid duplication of code
@@ -444,8 +438,7 @@ function dossier_access_control(): void
             add_action('login_form', 'dossier_redirect_login_message');
             return;
         }
-        $user = wp_get_current_user();
-        $is_validator = (in_array('validator', $user->roles));
+        $is_validator = dossier_is_validator($current_user_id);
     }
 
     switch ($xtec_blog_public) {
@@ -494,107 +487,43 @@ function dossier_redirect_login_message(): void
 }
 
 /**
- * Adds the validator role
+ * Whether the user is a validator (flag xtec_is_validator, set in wp-admin/network/user-edit.php).
+ *
+ * @param int $user_id ID of the user.
+ * @return bool
  *
  * @author Toni Ginard
  */
-function dossier_add_validator(): void
+function dossier_is_validator(int $user_id): bool
 {
-    add_role('validator', __('Validator', 'dossier-functions'), array(
-        'read' => true,
-        'read_private_pages' => true,
-        'read_private_posts' => true,
-    ));
+    return ($user_id > 0) && ('1' === get_user_meta($user_id, 'xtec_is_validator', true));
 }
-
-add_action('init', 'dossier_add_validator');
 
 /**
- * If user is validator (global flag) automatically add this role to the user in the blog where they are logging in
+ * Validators can read the private posts and pages of all the blogs. The capabilities are given in memory in every
+ * request, so validators don't become members of the blogs and nothing has to be removed when they log out, which
+ * doesn't depend on the number of blogs and works with several sessions at the same time.
  *
- * @param $user_login
- * @param $user
- *
- * @author Toni Ginard
- */
-function dossier_set_as_validator($user_login, $user): void
-{
-    $xtec_is_validator = get_user_meta($user->ID, 'xtec_is_validator', true);
-
-    if (!empty($xtec_is_validator) && ('1' == $xtec_is_validator)) {
-        if ((!in_array('editor', $user->roles, true) && !in_array('administrator', $user->roles, true))
-            || !is_super_admin()) {
-            $user->add_role('validator');
-        }
-    }
-}
-
-add_action('wp_login', 'dossier_set_as_validator', 999, 2);
-
-/**
- * When a user is validator and visits another blog after logging, add the validator role in the new blog
+ * @param array $allcaps Capabilities of the user.
+ * @param array $caps Capabilities being checked.
+ * @param array $args Arguments of the check.
+ * @param WP_User $user The user.
+ * @return array
  *
  * @author Toni Ginard
  */
-function dossier_switch_blog(): void
+function dossier_validator_caps($allcaps, $caps, $args, $user): array
 {
-    $current_user_id = get_current_user_id();
-    if (0 === $current_user_id) {
-        return;
+    if (dossier_is_validator((int)$user->ID)) {
+        $allcaps['read'] = true;
+        $allcaps['read_private_posts'] = true;
+        $allcaps['read_private_pages'] = true;
     }
 
-    $xtec_is_validator = get_user_meta($current_user_id, 'xtec_is_validator', true);
-
-    if (!empty($xtec_is_validator) && ('1' === $xtec_is_validator)) {
-        // The current user, so that the role is also seen in the rest of the request (dossier_access_control())
-        $user = wp_get_current_user();
-        if ((!in_array('editor', $user->roles, true) && !in_array('administrator', $user->roles, true))
-            || !is_super_admin()) {
-            $user->add_role('validator');
-        }
-    }
+    return $allcaps;
 }
 
-add_action('switch_blog', 'dossier_switch_blog');
-
-/**
- * When a user is validator and logs out, remove the role from all the blogs where they have a role assigned
- *
- * @param int $user_id ID of the user who logs out. wp_logout is fired once the current user is already 0
- *
- * @author Toni Ginard
- */
-function dossier_unset_as_validator($user_id = 0): void
-{
-    $current_user_id = (int)$user_id;
-    $xtec_is_validator = get_user_meta($current_user_id, 'xtec_is_validator');
-
-    // If a user have ever been a validator, is convenient to ensure its validator role has been removed to avoid concurrency issues
-    if (!empty($xtec_is_validator)) {
-
-        // Remove validator role from all the blogs
-        $user_blogs = get_blogs_of_user($current_user_id);
-        $blog_id = get_current_blog_id();
-        foreach ($user_blogs as $blog) {
-            if ($blog->userblog_id !== $blog_id) {  // Current blog already processed
-                switch_to_blog($blog->userblog_id);
-                $user = get_user_by('id', $current_user_id); // Must be after the blog switch to reload roles
-                if (in_array('validator', $user->roles)) {
-                    $user->remove_role('validator');
-                }
-                restore_current_blog();
-            }
-        }
-
-        // Remove role in current blog. Must be done after the removal in all the blogs.
-        $user = get_user_by('id', $current_user_id);
-        if (in_array('validator', $user->roles)) {
-            $user->remove_role('validator');
-        }
-    }
-}
-
-add_action('wp_logout', 'dossier_unset_as_validator', 10, 1);
+add_filter('user_has_cap', 'dossier_validator_caps', 10, 4);
 
 /**
  * Add column validator in wp-admin/network/users.php
@@ -615,41 +544,23 @@ add_filter('wpmu_users_columns', 'dossier_ms_users_list_add_column');
 /**
  * Populate column Validator shown in wp-admin/network/users.php
  *
- * @param $void
- * @param $column_name
- * @param $user_id
+ * @param string $output Content of the column.
+ * @param string $column_name Name of the column.
+ * @param int $user_id ID of the user.
+ * @return string
  *
  * @author Toni Ginard
  */
-function dossier_manage_users_custom_column($void, $column_name, $user_id): void
+function dossier_manage_users_custom_column($output, $column_name, $user_id): string
 {
-    $xtec_is_validator = get_user_meta($user_id, 'xtec_is_validator');
-    if (is_array($xtec_is_validator)) {
-        $xtec_is_validator = reset($xtec_is_validator);
+    if ('validator' !== $column_name) {
+        return (string)$output;
     }
 
-    if ('1' === $xtec_is_validator) {
-        _e('Validator', 'dossier-functions');
-    }
+    return dossier_is_validator((int)$user_id) ? esc_html__('Validator', 'dossier-functions') : '';
 }
 
-add_action('manage_users_custom_column', 'dossier_manage_users_custom_column', 10, 3);
-
-/**
- * Hide validators to blog admins. Only superadmins can see them in users list
- *
- * @param $args
- * @return mixed
- */
-function dossier_users_list_table_query_args($args): mixed
-{
-    if (!is_super_admin()) {
-        $args['role__not_in'] = 'validator';
-    }
-    return $args;
-}
-
-add_filter('users_list_table_query_args', 'dossier_users_list_table_query_args');
+add_filter('manage_users_custom_column', 'dossier_manage_users_custom_column', 10, 3);
 
 /**
  * Add option to grant validator privileges in wp-admin/network/user-edit.php
@@ -660,8 +571,6 @@ add_filter('users_list_table_query_args', 'dossier_users_list_table_query_args')
  */
 function dossier_add_validator_option_form($profileuser): void
 {
-    $validator = get_user_meta($profileuser->ID, 'xtec_is_validator');
-    $xtec_is_validator = (is_array($validator)) ? reset($validator) : '0';
     ?>
     <table class="form-table">
         <tr>
@@ -672,9 +581,7 @@ function dossier_add_validator_option_form($profileuser): void
                     <legend class="screen-reader-text"></legend>
                     <label class="checkbox" for="is-validator">
                         <input id="is-validator" type="checkbox" name="is_validator" <?php
-                        if ('1' === $xtec_is_validator) {
-                            echo 'checked="checked"';
-                        } ?> />
+                        checked(dossier_is_validator((int)$profileuser->ID)); ?> />
                         <?php
                         _e('Grant this user validator capabilities', 'dossier-functions'); ?>
                     </label>
@@ -852,3 +759,104 @@ class dossier_widget_latest_blogs extends WP_Widget
 add_action('widgets_init', function () {
     register_widget('dossier_widget_latest_blogs');
 });
+
+/**
+ * WP-CLI command to clean what the old validator role left: the role validator given to the users in the blogs and the
+ * membership of the blogs where they have no other role, and the definition of the role in the blogs. The validators
+ * no longer get any role (see dossier_validator_caps()).
+ *
+ * ## OPTIONS
+ *
+ * [--dry-run]
+ * : Shows what would be done, without changing anything.
+ *
+ * ## EXAMPLES
+ *
+ *     wp dossier clean-validators --dry-run
+ *     wp dossier clean-validators
+ *
+ * @param array $args Positional arguments.
+ * @param array $assoc_args Associative arguments.
+ *
+ * @author Toni Ginard
+ */
+function dossier_cli_clean_validators(array $args, array $assoc_args): void
+{
+    global $wpdb;
+
+    $dry_run = !empty($assoc_args['dry-run']);
+    $main_site_id = get_main_site_id();
+    $prefix = $wpdb->base_prefix;
+
+    // Users with the role validator, and users who have been validators and have no role in a blog
+    $rows = $wpdb->get_results($wpdb->prepare(
+        "SELECT m.user_id, m.meta_key FROM {$wpdb->usermeta} m
+         WHERE m.meta_key LIKE %s
+           AND (m.meta_value LIKE %s
+                OR (m.meta_value = 'a:0:{}'
+                    AND EXISTS (SELECT 1 FROM {$wpdb->usermeta} v
+                                WHERE v.user_id = m.user_id AND v.meta_key = 'xtec_is_validator')))",
+        $wpdb->esc_like($prefix) . '%' . $wpdb->esc_like('capabilities'),
+        '%' . $wpdb->esc_like('"validator"') . '%'
+    ));
+
+    $roles_removed = 0;
+    $memberships_removed = 0;
+
+    foreach ($rows as $row) {
+        if ($row->meta_key === $prefix . 'capabilities') {
+            $blog_id = $main_site_id;
+        } elseif (preg_match('/^' . preg_quote($prefix, '/') . '(\d+)_capabilities$/', $row->meta_key, $matches)) {
+            $blog_id = (int)$matches[1];
+        } else {
+            continue;
+        }
+
+        switch_to_blog($blog_id);
+        $user = new WP_User((int)$row->user_id);
+        $roles = array_diff(array_keys((array)$user->caps), array('validator'));
+
+        if (isset($user->caps['validator'])) {
+            WP_CLI::log(sprintf('Blog %d: role validator removed from %s', $blog_id, $user->user_login));
+            $roles_removed++;
+            if (!$dry_run) {
+                $user->remove_role('validator');
+            }
+        }
+
+        if (empty($roles) && ($blog_id !== $main_site_id)) {
+            WP_CLI::log(sprintf('Blog %d: %s is no longer a member', $blog_id, $user->user_login));
+            $memberships_removed++;
+            if (!$dry_run) {
+                remove_user_from_blog((int)$row->user_id, $blog_id);
+            }
+        }
+
+        restore_current_blog();
+    }
+
+    // Definition of the role in the blogs
+    $definitions_removed = 0;
+    foreach (get_sites(array('fields' => 'ids', 'number' => 0)) as $blog_id) {
+        switch_to_blog((int)$blog_id);
+        if (null !== get_role('validator')) {
+            $definitions_removed++;
+            if (!$dry_run) {
+                remove_role('validator');
+            }
+        }
+        restore_current_blog();
+    }
+
+    WP_CLI::success(sprintf(
+        '%sRoles removed: %d. Memberships removed: %d. Definitions of the role removed: %d.',
+        $dry_run ? '(dry run) ' : '',
+        $roles_removed,
+        $memberships_removed,
+        $definitions_removed
+    ));
+}
+
+if (defined('WP_CLI') && WP_CLI) {
+    WP_CLI::add_command('dossier clean-validators', 'dossier_cli_clean_validators');
+}
