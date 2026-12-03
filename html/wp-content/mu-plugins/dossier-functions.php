@@ -638,6 +638,64 @@ function dossier_blogs_list_menu(): void
 add_action('admin_menu', 'dossier_blogs_list_menu');
 
 /**
+ * Page where the users go after logging in: the list of the blogs for the validators and "My Sites" for the rest.
+ * Both are in the main site, which is the only one with the list of the blogs.
+ *
+ * @param int $user_id ID of the user.
+ * @return string
+ */
+function dossier_login_destination(int $user_id): string
+{
+    $path = dossier_is_validator($user_id) ? 'admin.php?page=dossier-blogs' : 'my-sites.php';
+    return get_admin_url(get_main_site_id(), $path);
+}
+
+/**
+ * Redirection after logging in with the form of wp-login.php (also with LDAP). If the user was going to a specific page
+ * (for example a private blog, through auth_redirect()), they go back to it.
+ *
+ * @param string $redirect_to Destination.
+ * @param string $requested_redirect_to Destination requested in the form, or '' if there was none.
+ * @param WP_User|WP_Error $user The user, or an error if the login failed.
+ * @return string
+ */
+function dossier_login_redirect($redirect_to, $requested_redirect_to, $user): string
+{
+    if (!$user instanceof WP_User) {
+        return (string)$redirect_to;
+    }
+
+    // wp-login.php gives admin_url() as destination when none is requested
+    if (('' === $requested_redirect_to) || (admin_url() === $requested_redirect_to)) {
+        return dossier_login_destination($user->ID);
+    }
+
+    return (string)$redirect_to;
+}
+
+add_filter('login_redirect', 'dossier_login_redirect', 10, 3);
+
+/**
+ * The login with OAuth (plugin xtec-ldap-login) always redirects to "My Sites" after firing wp_login, without any
+ * filter of its own. In that case, the validators are sent to the list of the blogs.
+ *
+ * @param string $user_login Username.
+ * @param WP_User $user The user.
+ */
+function dossier_login_oauth_redirect($user_login, $user): void
+{
+    if (!dossier_is_validator((int)$user->ID)) {
+        return;
+    }
+
+    add_filter('wp_redirect', static function ($location) use ($user) {
+        return (get_admin_url(get_main_site_id(), 'my-sites.php') === $location) ? dossier_login_destination((int)$user->ID) : $location;
+    });
+}
+
+add_action('wp_login', 'dossier_login_oauth_redirect', 10, 2);
+
+/**
  * Page with the list of all the blogs, paginated and with a search by address, so that it works with thousands of blogs.
  * The main site and the template of the new blogs (DOSSIER_MASTER_BLOG) are left out.
  *
