@@ -24,6 +24,31 @@ function remove_wp_logo($wp_admin_bar): void
 add_action('admin_bar_menu', 'remove_wp_logo', 999);
 
 /**
+ * The links of the menus to the login page (like "Entra" in the menu of the main site) become links to log out when
+ * the user is already logged in.
+ *
+ * @param array $items Items of the menu (WP_Post objects with the properties of nav menu items).
+ * @return array
+ */
+function dossier_nav_menu_login_to_logout($items): array
+{
+    if (!is_user_logged_in()) {
+        return $items;
+    }
+
+    foreach ($items as $item) {
+        if ('wp-login.php' === basename((string)wp_parse_url($item->url, PHP_URL_PATH))) {
+            $item->title = __('Log Out');
+            $item->url = wp_logout_url(home_url('/'));
+        }
+    }
+
+    return $items;
+}
+
+add_filter('wp_nav_menu_objects', 'dossier_nav_menu_login_to_logout');
+
+/**
  * Customizes the sign-up of blogs through hooks, so that wp-signup.php remains the one of WordPress:
  *  - The address of the blog is the username and the title is the name of the user.
  *  - The terms of use must be accepted.
