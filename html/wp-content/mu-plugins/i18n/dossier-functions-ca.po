@@ -132,7 +132,7 @@ msgstr "Validador"
 
 #: dossier-functions.php:586
 msgid "Grant this user validator capabilities"
-msgstr "Garanteix a aquest usuari privilegis de validador en aquesta xarxa."
+msgstr "Atorga a aquest usuari els privilegis de validador."
 
 #: dossier-functions.php:628 dossier-functions.php:629
 #: dossier-functions.php:694

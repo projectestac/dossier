@@ -578,7 +578,7 @@ function dossier_add_validator_option_form($profileuser): void
                 _e('Validator', 'dossier-functions'); ?></th>
             <td>
                 <fieldset>
-                    <legend class="screen-reader-text"></legend>
+                    <legend class="screen-reader-text"><?php esc_html_e('Validator', 'dossier-functions'); ?></legend>
                     <label class="checkbox" for="is-validator">
                         <input id="is-validator" type="checkbox" name="is_validator" <?php
                         checked(dossier_is_validator((int)$profileuser->ID)); ?> />
@@ -595,17 +595,21 @@ function dossier_add_validator_option_form($profileuser): void
 add_action('edit_user_profile', 'dossier_add_validator_option_form');
 
 /**
- * Save validator flag in wp_usermeta
+ * Save validator flag in wp_usermeta. The flag is saved only when it changes, so that it is '0' only for the users who
+ * have been validators (wp dossier clean-validators relies on it), and not for every user saved by a super admin.
  *
- * @param $user_id
+ * @param int $user_id ID of the user.
  *
  * @author Toni Ginard
  */
 function dossier_update_validator_flag($user_id): void
 {
-    if (isset($_POST['is_validator']) && ($_POST['is_validator'] === 'on')) {
+    $user_id = (int)$user_id;
+    $checked = isset($_POST['is_validator']) && ('on' === $_POST['is_validator']);
+
+    if ($checked && !dossier_is_validator($user_id)) {
         update_user_meta($user_id, 'xtec_is_validator', '1');
-    } else {
+    } elseif (!$checked && dossier_is_validator($user_id)) {
         update_user_meta($user_id, 'xtec_is_validator', '0');
     }
 }
