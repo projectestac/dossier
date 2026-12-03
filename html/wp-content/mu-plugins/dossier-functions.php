@@ -613,6 +613,145 @@ function dossier_update_validator_flag($user_id): void
 add_action('edit_user_profile_update', 'dossier_update_validator_flag');
 
 /**
+ * Adds the page with the list of all the blogs to the dashboard of the main site, for validators and super admins.
+ * Validators are not members of the blogs, so they can't find them in "My Sites".
+ *
+ * @author Toni Ginard
+ */
+function dossier_blogs_list_menu(): void
+{
+    if (!is_main_site() || (!dossier_is_validator(get_current_user_id()) && !is_super_admin())) {
+        return;
+    }
+
+    add_menu_page(
+        __('Blogs of Dossier', 'dossier-functions'),
+        __('Blogs of Dossier', 'dossier-functions'),
+        'read',
+        'dossier-blogs',
+        'dossier_blogs_list_page',
+        'dashicons-admin-multisite',
+        3
+    );
+}
+
+add_action('admin_menu', 'dossier_blogs_list_menu');
+
+/**
+ * Page with the list of all the blogs, paginated and with a search by address, so that it works with thousands of blogs.
+ * The main site and the template of the new blogs (DOSSIER_MASTER_BLOG) are left out.
+ *
+ * @author Toni Ginard
+ */
+function dossier_blogs_list_page(): void
+{
+    if (!dossier_is_validator(get_current_user_id()) && !is_super_admin()) {
+        wp_die(__('Sorry, you are not allowed to access this page.'));
+    }
+
+    $per_page = 50;
+    $page_num = max(1, absint($_GET['paged'] ?? 1));
+    $search = isset($_GET['s']) ? sanitize_text_field(wp_unslash($_GET['s'])) : '';
+
+    $excluded = array(get_main_site_id());
+    if (defined('DOSSIER_MASTER_BLOG')) {
+        $excluded[] = (int)DOSSIER_MASTER_BLOG;
+    }
+
+    $query = array(
+        'site__not_in' => $excluded,
+        'archived' => 0,
+        'spam' => 0,
+        'deleted' => 0,
+    );
+    if ('' !== $search) {
+        $query['search'] = $search;
+        $query['search_columns'] = array('path');
+    }
+
+    $total = (int)get_sites($query + array('count' => true));
+    $sites = get_sites($query + array(
+        'orderby' => 'path',
+        'order' => 'ASC',
+        'number' => $per_page,
+        'offset' => ($page_num - 1) * $per_page,
+    ));
+
+    $privacy_labels = array(
+        '1' => __('Visible to everybody (public)', 'dossier-functions'),
+        '2' => __('Visible only to XTEC users (restricted)', 'dossier-functions'),
+        '3' => __('Visible only to the owner (private)', 'dossier-functions'),
+    );
+
+    $pagination = paginate_links(array(
+        'base' => add_query_arg('paged', '%#%'),
+        'format' => '',
+        'current' => $page_num,
+        'total' => (int)ceil($total / $per_page),
+    ));
+    ?>
+    <div class="wrap">
+        <h1 class="wp-heading-inline"><?php esc_html_e('Blogs of Dossier', 'dossier-functions'); ?></h1>
+        <hr class="wp-header-end">
+
+        <form method="get">
+            <input type="hidden" name="page" value="dossier-blogs"/>
+            <p class="search-box">
+                <label class="screen-reader-text" for="dossier-blogs-search"><?php esc_html_e('Search blogs', 'dossier-functions'); ?></label>
+                <input type="search" id="dossier-blogs-search" name="s" value="<?php echo esc_attr($search); ?>"/>
+                <input type="submit" class="button" value="<?php esc_attr_e('Search blogs', 'dossier-functions'); ?>"/>
+            </p>
+        </form>
+
+        <div class="tablenav top">
+            <div class="tablenav-pages">
+                <span class="displaying-num"><?php echo esc_html(sprintf(_n('%s blog', '%s blogs', $total, 'dossier-functions'), number_format_i18n($total))); ?></span>
+                <?php echo $pagination ? '<span class="pagination-links">' . $pagination . '</span>' : ''; ?>
+            </div>
+        </div>
+
+        <table class="wp-list-table widefat fixed striped">
+            <thead>
+            <tr>
+                <th scope="col"><?php esc_html_e('Address', 'dossier-functions'); ?></th>
+                <th scope="col"><?php esc_html_e('Title', 'dossier-functions'); ?></th>
+                <th scope="col"><?php esc_html_e('Privacy', 'dossier-functions'); ?></th>
+                <th scope="col"><?php esc_html_e('Created', 'dossier-functions'); ?></th>
+                <th scope="col"><?php esc_html_e('Last updated', 'dossier-functions'); ?></th>
+            </tr>
+            </thead>
+            <tbody>
+            <?php if (empty($sites)) : ?>
+                <tr>
+                    <td colspan="5"><?php esc_html_e('No blogs found.', 'dossier-functions'); ?></td>
+                </tr>
+            <?php endif; ?>
+            <?php foreach ($sites as $site) :
+                $xtec_blog_public = (string)get_blog_option($site->id, 'xtec_blog_public', '1');
+                ?>
+                <tr>
+                    <td>
+                        <a href="<?php echo esc_url(get_home_url($site->id)); ?>" target="_blank"><?php echo esc_html(trim($site->path, '/')); ?></a>
+                    </td>
+                    <td><?php echo esc_html($site->blogname); ?></td>
+                    <td><?php echo esc_html($privacy_labels[$xtec_blog_public] ?? $privacy_labels['1']); ?></td>
+                    <td><?php echo esc_html(mysql2date(get_option('date_format'), $site->registered)); ?></td>
+                    <td><?php echo esc_html(mysql2date(get_option('date_format'), $site->last_updated)); ?></td>
+                </tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
+
+        <?php if ($pagination) : ?>
+            <div class="tablenav bottom">
+                <div class="tablenav-pages"><span class="pagination-links"><?php echo $pagination; ?></span></div>
+            </div>
+        <?php endif; ?>
+    </div>
+    <?php
+}
+
+/**
  * Class dossier_widget_latest_blogs. Creates the widget that shows the lastest created blogs
  */
 class dossier_widget_latest_blogs extends WP_Widget
