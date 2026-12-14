@@ -717,16 +717,24 @@ function dossier_blogs_list_menu(): void
 add_action('admin_menu', 'dossier_blogs_list_menu');
 
 /**
- * Page where the users go after logging in: the list of the blogs for the validators and "My Sites" for the rest.
- * Both are in the main site, which is the only one with the list of the blogs.
+ * Page where the users go after logging in: the list of the blogs for the validators, the dossier of the user if they
+ * have one (the blog whose address is the username), and "My Sites" for the rest.
  *
  * @param int $user_id ID of the user.
  * @return string
  */
 function dossier_login_destination(int $user_id): string
 {
-    $path = dossier_is_validator($user_id) ? 'admin.php?page=dossier-blogs' : 'my-sites.php';
-    return get_admin_url(get_main_site_id(), $path);
+    if (dossier_is_validator($user_id)) {
+        return get_admin_url(get_main_site_id(), 'admin.php?page=dossier-blogs');
+    }
+
+    $blog_id = dossier_get_personal_blog_id($user_id);
+    if (null !== $blog_id) {
+        return trailingslashit(get_home_url($blog_id));
+    }
+
+    return get_admin_url(get_main_site_id(), 'my-sites.php');
 }
 
 /**
@@ -755,18 +763,14 @@ function dossier_login_redirect($redirect_to, $requested_redirect_to, $user): st
 add_filter('login_redirect', 'dossier_login_redirect', 10, 3);
 
 /**
- * The login with OAuth (plugin xtec-ldap-login) always redirects to "My Sites" after firing wp_login, without any
- * filter of its own. In that case, the validators are sent to the list of the blogs.
+ * The login with OAuth (Google, plugin xtec-ldap-login) always redirects to "My Sites" after firing wp_login, without
+ * any filter of its own. In that case, the user is sent to the same destination as with the form of wp-login.php.
  *
  * @param string $user_login Username.
  * @param WP_User $user The user.
  */
 function dossier_login_oauth_redirect($user_login, $user): void
 {
-    if (!dossier_is_validator((int)$user->ID)) {
-        return;
-    }
-
     add_filter('wp_redirect', static function ($location) use ($user) {
         return (get_admin_url(get_main_site_id(), 'my-sites.php') === $location) ? dossier_login_destination((int)$user->ID) : $location;
     });
