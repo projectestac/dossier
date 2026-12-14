@@ -4,8 +4,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Dossier functions\n"
-"Report-Msgid-Bugs-To: https://github.com/projectestac/dossier/issues\n"
-"POT-Creation-Date: 2026-12-03T13:20:02+01:00\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/mu-plugins\n"
+"POT-Creation-Date: 2026-12-14T19:38:25+01:00\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Toni Ginard <toni.ginard@gmail.com>\n"
 "Language-Team: Àgora <agora@xtec.cat>\n"
@@ -23,75 +23,83 @@ msgstr ""
 "X-Generator: Poedit 1.5.4\n"
 "X-Poedit-SearchPath-0: .\n"
 
-#: dossier-functions.php:100
-msgid "Get your PLE blog"
-msgstr "Aconseguiu el vostre blog EPA"
+#: dossier-functions.php:117 dossier-functions.php:172
+msgid "Create your dossier"
+msgstr "Creeu el vostre dossier"
 
-#: dossier-functions.php:101
+#: dossier-functions.php:121
+msgid "You already have your dossier"
+msgstr "El vostre dossier ja està creat"
+
+#: dossier-functions.php:125
+msgid "Visit the dossier"
+msgstr "Visita el dossier"
+
+#: dossier-functions.php:126
+msgid "Dashboard"
+msgstr "Tauler"
+
+#: dossier-functions.php:173
 #, php-format
 msgid ""
-"Welcome %s. By filling out the form below, you can create your PLE blog."
+"Welcome %s. By filling out the form below, you can create your dossier."
 msgstr ""
-"Benvingut/da %s. Per obtenir el vostre blog EPA, heu d'omplir i trametre el "
+"Benvingut/da %s. Per obtenir el vostre dossier, heu d'omplir i trametre el "
 "formulari següent."
 
-#: dossier-functions.php:103
+#: dossier-functions.php:175
 msgid "Visibility:"
 msgstr "Visibilitat:"
 
-#: dossier-functions.php:104
-msgid "Create Site"
-msgstr "Crea el blog"
+#: dossier-functions.php:176
+msgid "Create the dossier"
+msgstr "Crea el dossier"
 
-#: dossier-functions.php:164
-msgid "The address of the blog must be your username."
-msgstr "L'adreça del blog ha de ser el vostre nom d'usuari."
+#: dossier-functions.php:236
+msgid "The address of the dossier must be your username."
+msgstr "L'adreça del dossier ha de ser el vostre nom d'usuari."
 
-#: dossier-functions.php:168
-msgid "You must accept the terms of use to create the blog"
-msgstr "Heu d'acceptar les condicions d'ús per poder crear el blog"
+#: dossier-functions.php:240
+msgid "You must accept the terms of use to create the dossier"
+msgstr "Heu d'acceptar les condicions d'ús per poder crear el dossier"
 
-#: dossier-functions.php:174
-msgid "The blog cannot be created right now. Please try again later."
-msgstr "Ara mateix no es pot crear el blog. Torneu-ho a provar més tard."
+#: dossier-functions.php:246
+msgid "The dossier cannot be created right now. Please try again later."
+msgstr "Ara mateix no es pot crear el dossier. Torneu-ho a provar més tard."
 
-#: dossier-functions.php:243
+#: dossier-functions.php:314
 msgid "I accept the terms of use"
 msgstr "Accepto les condicions d'ús"
 
-#: dossier-functions.php:275
-msgid "You already have your personal blog"
-msgstr "El vostre blog EPA ja està creat"
-
-#: dossier-functions.php:297 dossier-functions.php:301
+#: dossier-functions.php:372 dossier-functions.php:376
 msgid "Terms of use"
 msgstr "Condicions d'ús"
 
-#: dossier-functions.php:308
+#: dossier-functions.php:383
 msgid "Allowed HTML:"
 msgstr "HTML permès:"
 
-#: dossier-functions.php:352 dossier-functions.php:718
+#: dossier-functions.php:427 dossier-functions.php:855
 msgid "Privacy"
 msgstr "Privadesa"
 
-#: dossier-functions.php:372
+#: dossier-functions.php:447
 msgid "Privacy:"
 msgstr "Privadesa:"
 
-#: dossier-functions.php:381 dossier-functions.php:681
+#: dossier-functions.php:456 dossier-functions.php:818
 msgid "Visible to everybody (public)"
 msgstr "Visible per a tothom (públic)"
 
-#: dossier-functions.php:390 dossier-functions.php:682
+#: dossier-functions.php:465 dossier-functions.php:819
 msgid "Visible only to XTEC users (restricted)"
 msgstr "Visible només per als usuaris XTEC (restringit)"
 
-#: dossier-functions.php:399 dossier-functions.php:683
+#: dossier-functions.php:474 dossier-functions.php:820
 msgid "Visible only to the owner (private)"
 msgstr "Visible només pel propietari (privat)"
 
-#: dossier-functions.php:453
+#: dossier-functions.php:528
 #, php-format
 msgid ""
 "This site is only available to XTEC users. Please go to <a "
@@ -100,7 +108,7 @@ msgstr ""
 "Aquest blog només és visible pels usuaris XTEC. Si us plau, aneu a la <a "
 "href=\"%1$s\">portada</a> i entreu amb un compte XTEC."
 
-#: dossier-functions.php:462
+#: dossier-functions.php:537
 #, php-format
 msgid ""
 "You are logged as %1$s, but this site is only available to its owner (%2$s). "
@@ -109,7 +117,7 @@ msgstr ""
 "Heu entrat com a %1$s, però aquest blog només és visible pel seu propietari "
 "(%2$s). Vés a la <a href=\"%3$s\">portada</a>."
 
-#: dossier-functions.php:481
+#: dossier-functions.php:556
 msgid ""
 "Access to this site is restricted to XTEC users. Please log in using an XTEC "
 "account to continue."
@@ -117,7 +125,7 @@ msgstr ""
 "L'accés a aquest blog està restringit als usuaris XTEC. Si us plau, entreu "
 "amb un compte XTEC per poder-lo visitar."
 
-#: dossier-functions.php:482
+#: dossier-functions.php:557
 msgid ""
 "Access to this site is restricted to the site owner. Please log in using "
 "your XTEC account if you are the owner."
@@ -125,64 +133,64 @@ msgstr ""
 "L'accés a aquest blog està restringit al seu propietari. Si us plau, entreu "
 "amb el vostre compte XTEC si en sou el propietari."
 
-#: dossier-functions.php:538 dossier-functions.php:560
-#: dossier-functions.php:578
+#: dossier-functions.php:613 dossier-functions.php:635
+#: dossier-functions.php:653 dossier-functions.php:656
 msgid "Validator"
 msgstr "Validador"
 
-#: dossier-functions.php:586
+#: dossier-functions.php:661
 msgid "Grant this user validator capabilities"
 msgstr "Atorga a aquest usuari els privilegis de validador."
 
-#: dossier-functions.php:628 dossier-functions.php:629
-#: dossier-functions.php:694
+#: dossier-functions.php:707 dossier-functions.php:708
+#: dossier-functions.php:831
 msgid "Blogs of Dossier"
 msgstr "Blogs del Dossier"
 
-#: dossier-functions.php:700 dossier-functions.php:702
+#: dossier-functions.php:837 dossier-functions.php:839
 msgid "Search blogs"
 msgstr "Cerca blogs"
 
-#: dossier-functions.php:708
+#: dossier-functions.php:845
 #, php-format
 msgid "%s blog"
 msgid_plural "%s blogs"
 msgstr[0] "%s blog"
 msgstr[1] "%s blogs"
 
-#: dossier-functions.php:716
+#: dossier-functions.php:853
 msgid "Address"
 msgstr "Adreça"
 
-#: dossier-functions.php:717
+#: dossier-functions.php:854
 msgid "Title"
 msgstr "Títol"
 
-#: dossier-functions.php:719
+#: dossier-functions.php:856
 msgid "Created"
 msgstr "Creat"
 
-#: dossier-functions.php:720
+#: dossier-functions.php:857
 msgid "Last updated"
 msgstr "Darrera actualització"
 
-#: dossier-functions.php:726
+#: dossier-functions.php:863
 msgid "No blogs found."
 msgstr "No s'ha trobat cap blog."
 
-#: dossier-functions.php:764 dossier-functions.php:779
-#: dossier-functions.php:852
+#: dossier-functions.php:901 dossier-functions.php:916
+#: dossier-functions.php:989
 msgid "Latest created blogs"
 msgstr "Darrers blogs creats"
 
-#: dossier-functions.php:766
+#: dossier-functions.php:903
 msgid "Latest blogs"
 msgstr "Darrers blogs"
 
-#: dossier-functions.php:859
+#: dossier-functions.php:996
 msgid "Widget title:"
 msgstr "Títol del giny:"
 
-#: dossier-functions.php:868
+#: dossier-functions.php:1005
 msgid "Maximum number of blogs:"
 msgstr "Nombre màxim de blogs:"

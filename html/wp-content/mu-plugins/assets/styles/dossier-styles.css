@@ -1,26 +1,242 @@
-#text-terms-of-use {
+/*
+ * Styles of wp-signup.php. The content is inside the structure of the pages of the theme Fukasawa
+ * (.content.thin > .post.single > .post-inner > .post-content), so it gets the fonts, colors, fields and buttons of the
+ * theme. These rules complete what the theme doesn't cover and replace the styles of WordPress (wpmu_signup_stylesheet).
+ */
+
+.dossier-signup .mu_register {
+    display: flex;
+    flex-direction: column;
+    width: auto;
+    margin: 0;
+    padding: 0;
+}
+
+/* The title goes before the notice for network administrators */
+.dossier-signup .mu_register > h2 {
+    order: -1;
+}
+
+/* Title: the one of the form (h2 of WordPress) looks like the title of the pages */
+.dossier-signup .post-title,
+.dossier-signup .mu_register > h2 {
+    margin: 0 0 30px;
+    font-size: 2em;
+    line-height: 120%;
+    font-weight: 700;
+    color: #333;
+}
+
+/* Paragraphs of wp-signup.php whose text is removed with the gettext filter */
+.dossier-signup .mu_register p:empty {
+    display: none;
+}
+
+/* Messages */
+.dossier-signup .mu_alert,
+.dossier-signup-notice {
+    margin-bottom: 30px;
+    padding: 16px 20px;
+    border-left: 4px solid #019EBD;
+    border-radius: 3px;
+    background: #f2f2f2;
+    font-size: 0.9em;
+    line-height: 160%;
+}
+
+.dossier-signup-notice {
+    font-size: 1em;
+}
+
+.dossier-signup .mu_alert a,
+.dossier-signup-notice a:not(.button) {
+    color: #019EBD;
     text-decoration: underline;
-    color: inherit;
+}
+
+.dossier-signup .error {
+    margin: 10px 0;
+    padding: 12px 16px;
+    border-left: 4px solid #d63638;
+    border-radius: 3px;
+    background: #fcf0f1;
+    color: #333;
+    font-size: 0.9em;
+    line-height: 150%;
+}
+
+/* Buttons */
+.dossier-signup-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0 0;
+}
+
+.dossier-signup a.button {
+    display: inline-block;
+    text-decoration: none;
+}
+
+.dossier-signup a.button.dossier-button-secondary {
+    background: #fff;
+    color: #333;
+    box-shadow: inset 0 0 0 1px #ccc;
+}
+
+.dossier-signup a.button:hover {
+    background: #019EBD;
+    color: #fff;
+    box-shadow: none;
+    text-decoration: none;
+}
+
+/* Fields */
+.dossier-signup #setupform label {
+    display: block;
+    margin: 25px 0 8px;
+}
+
+.dossier-signup .wp-signup-blogname {
+    display: flex;
+}
+
+.dossier-signup .prefix_address {
+    display: flex;
+    align-items: center;
+    padding: 0 4px 0 16px;
+    border-radius: 3px 0 0 3px;
+    background: #e6e6e6;
+    color: #666;
+    font-size: 0.9em;
+    white-space: nowrap;
+}
+
+.dossier-signup .wp-signup-blogname #blogname {
+    min-width: 0;
+    border-radius: 0 3px 3px 0;
+}
+
+/* Address and title are read-only (dossier-js.js) */
+.dossier-signup #blogname[readonly],
+.dossier-signup #blog_title[readonly] {
+    color: #666;
+    cursor: default;
+}
+
+.dossier-signup select {
+    width: 100%;
+    padding: 14px 16px;
+    border: none;
+    border-radius: 3px;
+    background-color: #f2f2f2;
+    color: #333;
+    font-family: inherit;
+    font-size: 0.9em;
+}
+
+.dossier-signup label[for="site-language"] .dashicons {
+    margin-left: 6px;
+    vertical-align: middle;
+}
+
+/* Visibility (search engines) and privacy */
+/* The theme shows fieldsets as boxes with the legend as a label: here they look like the rest of the fields */
+.dossier-signup #setupform fieldset {
+    margin: 25px 0 0;
+    padding: 0;
+    border: none;
+}
+
+.dossier-signup #setupform fieldset legend {
+    padding: 0;
+    background: none;
+    color: #333;
+    font-size: 0.9em;
+    font-weight: 400;
+    line-height: 150%;
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+.dossier-signup #setupform legend .label-heading {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.dossier-signup .wp-signup-radio-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 30px;
+    margin-top: 10px;
+}
+
+.dossier-signup .wp-signup-radio-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dossier-signup #setupform label.checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 4px 0;
+    font-size: 0.9em;
+    font-weight: 400;
+}
+
+.dossier-signup #setupform .wp-signup-radio-button label.checkbox {
+    margin: 0;
+}
+
+.dossier-signup input[type="radio"],
+.dossier-signup input[type="checkbox"] {
+    margin: 0;
+    accent-color: #019EBD;
+}
+
+/* Terms of use */
+.dossier-signup #terms-of-use {
+    margin-top: 30px;
+}
+
+.dossier-signup #setupform #terms-of-use > label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+#text-terms-of-use {
+    color: #019EBD;
+    text-decoration: underline;
 }
 
 #conditions-terms-of-use {
     display: none;
     max-height: 250px;
-    overflow-x: auto;
-    border: 1px solid #cccccc;
+    margin-top: 12px;
+    overflow-y: auto;
+    border-radius: 3px;
+    background: #f2f2f2;
 }
 
 #conditions-terms-of-use p {
-    padding: 10px;
     margin: 0;
+    padding: 16px 20px;
+    font-size: 0.9em;
+    line-height: 160%;
 }
 
-#setupform #blogname,
-#setupform #blog_title {
-    color: #000000;
+/* Submit */
+.dossier-signup p.submit {
+    margin-top: 35px;
 }
 
-/* Paragraphs of wp-signup.php whose text is removed with the gettext filter */
-.mu_register p:empty {
-    display: none;
+.dossier-signup p.submit input[type="submit"] {
+    padding: 14px 28px;
+    font-size: 1rem;
 }

@@ -68,6 +68,78 @@ function dossier_signup_init(): void
     add_filter('xtec_site_cloner_template', 'dossier_signup_template');
     // After XTEC Site Cloner (50), which gives the new blog the options and the visibility of the template
     add_action('wp_initialize_site', 'dossier_signup_initialize_site', 60);
+
+    // Look of the page, aligned with the pages of the theme
+    add_action('wp_enqueue_scripts', 'dossier_signup_enqueue_styles');
+    add_action('wp_head', 'dossier_signup_remove_core_styles', 0);
+    add_action('before_signup_form', 'dossier_signup_open_wrapper');
+    add_action('after_signup_form', 'dossier_signup_close_wrapper');
+}
+
+/**
+ * Styles of wp-signup.php.
+ */
+function dossier_signup_enqueue_styles(): void
+{
+    wp_enqueue_style('dossier-style', content_url() . '/mu-plugins/assets/styles/dossier-styles.css', array(), '1.3');
+}
+
+/**
+ * Removes the styles that WordPress adds to wp-signup.php (wpmu_signup_stylesheet()), which don't fit the theme. They
+ * are replaced by the ones of dossier-styles.css. wp-signup.php adds them after before_signup_header, so they are
+ * removed at the beginning of wp_head.
+ */
+function dossier_signup_remove_core_styles(): void
+{
+    remove_action('wp_head', 'wpmu_signup_stylesheet');
+}
+
+/**
+ * Opens the structure of the pages of the theme (Fukasawa) around the content of wp-signup.php, so that it has the same
+ * look. If the user already has their blog, it shows the links to it instead of the form.
+ */
+function dossier_signup_open_wrapper(): void
+{
+    ?>
+    <div class="content thin">
+    <article class="entry post single dossier-signup">
+    <div class="post-inner">
+    <div class="post-content entry-content">
+    <?php
+    $blog_id = dossier_get_personal_blog_id(get_current_user_id());
+    if (null === $blog_id) {
+        return;
+    }
+
+    $home_url = get_home_url($blog_id);
+    ?>
+    <header class="post-header">
+        <h1 class="post-title"><?php esc_html_e('Create your dossier', 'dossier-functions'); ?></h1>
+    </header>
+    <div class="dossier-signup-notice">
+        <p>
+            <?php esc_html_e('You already have your dossier', 'dossier-functions'); ?>:
+            <a href="<?php echo esc_url($home_url); ?>"><?php echo esc_html(preg_replace('#^https?://#', '', untrailingslashit($home_url))); ?></a>
+        </p>
+        <p class="dossier-signup-actions">
+            <a class="button" href="<?php echo esc_url($home_url); ?>"><?php esc_html_e('Visit the dossier', 'dossier-functions'); ?></a>
+            <a class="button dossier-button-secondary" href="<?php echo esc_url(get_admin_url($blog_id)); ?>"><?php esc_html_e('Dashboard', 'dossier-functions'); ?></a>
+        </p>
+    </div>
+    <?php
+}
+
+/**
+ * Closes the structure opened in dossier_signup_open_wrapper().
+ */
+function dossier_signup_close_wrapper(): void
+{
+    ?>
+    </div>
+    </div>
+    </article>
+    </div>
+    <?php
 }
 
 add_action('before_signup_header', 'dossier_signup_init');
@@ -97,11 +169,11 @@ function dossier_signup_gettext($translation, $text, $domain): string
     }
 
     return match ($text) {
-        'Get <em>another</em> %s site in seconds' => __('Get your PLE blog', 'dossier-functions'),
-        'Welcome back, %s. By filling out the form below, you can <strong>add another site to your account</strong>. There is no limit to the number of sites you can have, so create to your heart&#8217;s content, but write responsibly!' => __('Welcome %s. By filling out the form below, you can create your PLE blog.', 'dossier-functions'),
+        'Get <em>another</em> %s site in seconds' => __('Create your dossier', 'dossier-functions'),
+        'Welcome back, %s. By filling out the form below, you can <strong>add another site to your account</strong>. There is no limit to the number of sites you can have, so create to your heart&#8217;s content, but write responsibly!' => __('Welcome %s. By filling out the form below, you can create your dossier.', 'dossier-functions'),
         'If you are not going to use a great site domain, leave it for a new user. Now have at it!', 'Registration has been disabled.' => '',
         'Privacy:' => __('Visibility:', 'dossier-functions'),
-        'Create Site' => __('Create Site', 'dossier-functions'),
+        'Create Site' => __('Create the dossier', 'dossier-functions'),
         default => $translation,
     };
 
@@ -161,17 +233,17 @@ function dossier_validate_blog_signup($result): array
     }
 
     if (strtolower($result['blogname']) !== strtolower(wp_get_current_user()->user_login)) {
-        $result['errors']->add('blogname', __('The address of the blog must be your username.', 'dossier-functions'));
+        $result['errors']->add('blogname', __('The address of the dossier must be your username.', 'dossier-functions'));
     }
 
     if (!isset($_POST['terms_of_use']) || ('on' !== $_POST['terms_of_use'])) {
-        $result['errors']->add('terms_of_use', __('You must accept the terms of use to create the blog', 'dossier-functions'));
+        $result['errors']->add('terms_of_use', __('You must accept the terms of use to create the dossier', 'dossier-functions'));
     }
 
     // Without XTEC Site Cloner, the blog would be created empty instead of as a copy of the template
     if (defined('DOSSIER_MASTER_BLOG') && !function_exists('xtec_site_cloner_copy')) {
         error_log('Dossier: the blog of the sign-up cannot be created because XTEC Site Cloner is not active');
-        $result['errors']->add('blogname', __('The blog cannot be created right now. Please try again later.', 'dossier-functions'));
+        $result['errors']->add('blogname', __('The dossier cannot be created right now. Please try again later.', 'dossier-functions'));
     }
 
     return $result;
@@ -224,8 +296,7 @@ function dossier_signup_initialize_site($site): void
  */
 function dossier_signup_blogform($errors): void
 {
-    // Add styles and js files
-    wp_enqueue_style('dossier-style', content_url() . '/mu-plugins/assets/styles/dossier-styles.css', array(), '1.2');
+    // The styles are added in dossier_signup_enqueue_styles(), also when the form is not shown
     wp_register_script('dossier-js', content_url() . '/mu-plugins/assets/javascript/dossier-js.js', array('jquery'), '1.2', true);
     wp_enqueue_script('dossier-js');
 
@@ -252,7 +323,30 @@ function dossier_signup_blogform($errors): void
 add_action('signup_blogform', 'dossier_signup_blogform');
 
 /**
- * Block access to blog creation if the user already have their allowed blog
+ * ID of the personal blog of the user: the blog whose address is the username and of which the user is a member.
+ *
+ * @param int $user_id ID of the user.
+ * @return int|null ID of the blog, or null if the user has none.
+ */
+function dossier_get_personal_blog_id(int $user_id): ?int
+{
+    if ($user_id <= 0) {
+        return null;
+    }
+
+    $user_login = get_userdata($user_id)->user_login;
+    foreach (get_blogs_of_user($user_id) as $blog) {
+        if (trim($blog->path, '/') === $user_login) {
+            return (int)$blog->userblog_id;
+        }
+    }
+
+    return null;
+}
+
+/**
+ * Block access to blog creation if the user already have their allowed blog. The message with the link to the blog is
+ * shown by dossier_signup_open_wrapper().
  *
  * @param string $active_signup Registration type. The value can be 'all', 'none', 'blog', or 'user'.
  * @return string $active_signup Registration type, modified if condition is met
@@ -261,26 +355,7 @@ add_action('signup_blogform', 'dossier_signup_blogform');
  */
 function dossier_one_blog_only($active_signup): string
 {
-    $current_user_id = get_current_user_id();
-
-    // Check for a logged user
-    if ($current_user_id > 0) {
-        $user_login = get_userdata($current_user_id)->data->user_login;
-        $blogs = get_blogs_of_user($current_user_id);
-
-        foreach ($blogs as $blog) {
-            if (trim($blog->path, '/') === $user_login) {
-                $active_signup = 'none';
-                echo '<div id="signup-not-allowec" class="dossier-signup-not-allowed">';
-                _e('You already have your personal blog', 'dossier-functions');
-                echo ': <a href="' . $blog->siteurl . '" target="_blank">' . $blog->siteurl . '</a>';
-                echo '</div>';
-            }
-        }
-
-    }
-
-    return $active_signup;
+    return (null === dossier_get_personal_blog_id(get_current_user_id())) ? $active_signup : 'none';
 }
 
 add_filter('wpmu_active_signup', 'dossier_one_blog_only');
