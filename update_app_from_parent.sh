@@ -105,6 +105,7 @@ delete_new wp-content/plugins/eduhack
 delete_new wp-content/plugins/xtec-eduhack
 delete_new wp-content/plugins/google-calendar-events
 delete_new wp-content/plugins/xtec-weekblog2
+delete_new wp-content/plugins/xtec-portal
 delete_new wp-content/themes/reddle
 delete_new wp-content/themes/twentyeleven
 delete_new wp-content/themes/twentyfifteen
