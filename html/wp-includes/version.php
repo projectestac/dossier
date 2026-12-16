@@ -16,14 +16,14 @@
  *
  * @global string $wp_version
  */
-$wp_version = '7.1';
+$wp_version = '7.2';
 
 /**
  * Holds the WordPress DB revision, increments when changes are made to the WordPress DB schema.
  *
  * @global int $wp_db_version
  */
-$wp_db_version = 61833;
+$wp_db_version = 64486;
 
 /**
  * Holds the TinyMCE version.
@@ -55,5 +55,3 @@ $required_php_extensions = array(
  * @global string $required_mysql_version
  */
 $required_mysql_version = '5.5.5';
-
-$wp_local_package = 'ca';

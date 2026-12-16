@@ -16,15 +16,13 @@
 /** WordPress environment type: local, development, staging, production */
 const WP_ENVIRONMENT_TYPE = 'local';
 
-/** Google API key */
-const WP_GOOGLE_API_KEY = '';
 
 /**
  * Used in xtec-mail extension. The mails are sent through the service EnviaCorreu in the environment INT, PRE or PRO,
  * which is only reachable from the network of the Departament. Without the environment, WordPress sends the mails.
  */
 const XTEC_MAIL_IDAPP = 'XTECBLOCS';
-// const XTEC_MAIL_ENVIRONMENT = 'PRO';
+const XTEC_MAIL_ENVIRONMENT = 'PRE';
 
 /** The name of the database for WordPress */
 const DB_NAME = 'dossier_global';
@@ -92,6 +90,7 @@ const DB_NUMS = 3; // LudicrousDB additional databases
 const WP_DEBUG = false;
 const WP_DEBUG_DISPLAY = false;
 
+const DISALLOW_FILE_MODS = true;
 const AUTOMATIC_UPDATER_DISABLED = true;
 
 const WP_ALLOW_MULTISITE = true;
