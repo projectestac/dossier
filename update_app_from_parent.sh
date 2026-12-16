@@ -19,9 +19,11 @@ function copy_to_new {
     cp -p dossier_old/"$filename" html/"$filename" || warn "No s'ha pogut copiar $filename"
 }
 
+# Copia un directori. Si és un enllaç simbòlic es copia l'enllaç, encara que el destí no existeixi en aquesta màquina:
+# a la MV, wp-content/uploads apunta a /dades/dossier/uploads, que només existeix dins la MV
 function copy_to_new_dir {
     filename=$1
-    if [ ! -d dossier_old/"$filename" ]; then
+    if [ ! -d dossier_old/"$filename" ] && [ ! -L dossier_old/"$filename" ]; then
         warn "El directori dossier_old/$filename no existeix. No es copia."
         return
     fi
@@ -35,6 +37,19 @@ function delete_new {
         return
     fi
     rm -Rf html/"$filename"
+}
+
+# Esborra els fitxers que coincideixen amb un patró (per exemple, les traduccions d'un tema esborrat)
+function delete_new_matching {
+    pattern=$1
+    shopt -s nullglob
+    files=(html/$pattern)
+    shopt -u nullglob
+    if [ ${#files[@]} -eq 0 ]; then
+        warn "No hi ha cap fitxer html/$pattern (ja no ve de xtecblocs o el patró és incorrecte?)"
+        return
+    fi
+    rm -Rf "${files[@]}"
 }
 
 function abort {
@@ -123,6 +138,20 @@ delete_new wp-content/themes/twentytwentyone
 delete_new wp-content/themes/twentytwentythree
 delete_new wp-content/themes/twentytwentytwo
 delete_new wp-content/themes/xtecblocsdefault
+
+#Delete the translations of the deleted themes
+delete_new_matching 'wp-content/languages/themes/ipsum-*'
+delete_new_matching 'wp-content/languages/themes/reddle-*'
+delete_new_matching 'wp-content/languages/themes/twentyeleven-*'
+delete_new_matching 'wp-content/languages/themes/twentyfifteen-*'
+delete_new_matching 'wp-content/languages/themes/twentyfourteen-*'
+delete_new_matching 'wp-content/languages/themes/twentyten-*'
+delete_new_matching 'wp-content/languages/themes/twentythirteen-*'
+delete_new_matching 'wp-content/languages/themes/twentytwelve-*'
+delete_new_matching 'wp-content/languages/themes/twentytwentyfive-*'
+delete_new_matching 'wp-content/languages/themes/twentytwentyfour-*'
+delete_new_matching 'wp-content/languages/themes/twentytwentythree-*'
+delete_new_matching 'wp-content/languages/themes/twentytwentytwo-*'
 
 rm -Rf dossier_old
 rm -Rf xtecblocs
